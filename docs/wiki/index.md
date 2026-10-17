@@ -38,6 +38,7 @@
 
 ## Conversations
 
+- [The HTTP frontend](concepts/http-frontend.md): OpenAI-compatible streaming and tool calls for Hermes, through Strata's server.
 - [The recurrent state](concepts/recurrent-state.md): 110 MiB that cannot be cut back, only restored.
 - [The attention caches](concepts/attention-cache.md): 30 KB a token, cut back anywhere, not counted by the rule.
 - [Checkpoints](concepts/checkpoints.md): where a follow-up goes on from; the root, `ckpt=0`, `pin=N`.
@@ -65,6 +66,7 @@
 - [e46: as a 48 GB machine, with the memory held](experiments/e46-held-as-48gb.md): 25-34 tok/s; 25 GB swapped, whose not told.
 - [e47: as a 32 GB machine, the memory held but not wired](experiments/e47-held-as-32gb-unwired.md): invalid; an idle hold is pushed out first.
 - [e48: as a 48 GB machine, the memory held and wired](experiments/e48-wired-as-48gb.md): the engine pushed out, 10-15 tok/s, with a full desktop.
+- [e52: Hermes connected through Strata's HTTP frontend](experiments/e52-hermes-connection.md): streaming and a real terminal-tool round trip; Hermes needs at least 64K declared context.
 
 Earlier experiments, e01-e42, are in [ROADMAP.md](../../ROADMAP.md) and `bench/experiments/`.
 

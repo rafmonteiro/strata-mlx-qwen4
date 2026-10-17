@@ -1026,3 +1026,19 @@ repeats the start at its beginning rather than closing the directed cycle. Stati
 repeated whole-graph searches for successors. High draft acceptance does not establish task correctness.
 Prompt and verifier are in `bench/tasks/e51_build_graph*`; generated code, timings and test failures stay in
 `bench/results/e51*`. Full setup and limits: `docs/wiki/experiments/e51-m4-pro-coding.md`.
+
+## Hermes connected locally (2026-10-17, e52)
+
+Strata's unmodified v0.1.40 Python HTTP frontend drives the draft-enabled MLX executable on
+127.0.0.1:8083. The actual installed Hermes CLI selects this named provider, receives streaming text,
+calls its terminal tool to print a marker, sends the result back and returns the expected final response.
+Hermes refused the initially configured 32,768-token ceiling before inference: this version requires at least
+64,000, so both server and provider now declare 65,536. This is a ceiling, not a full-context memory test.
+
+`tools/serve_http.py` runs the pinned frontend; `tools/connect_hermes.py` configures the provider with a
+private backup and installs a per-user launchd service. Lazy load, 600-second idle unload, loopback only,
+`--expert-memory available`. The busy desktop initially limited experts to 0.5 GB, a later load to 3.1 GB,
+against the rule's 6.9. Added `jsonschema` for real validation of structured-output requests; upstream would
+otherwise check only that output is one JSON object. Connection tests and initial failures stay in
+`bench/results/e52*`, reproduction in `bench/experiments/e52_hermes_connection.py`, full setup in
+`docs/wiki/experiments/e52-hermes-connection.md`. No native engine changes.

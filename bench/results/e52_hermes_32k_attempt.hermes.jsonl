@@ -1,0 +1,6 @@
+{"type": "system", "subtype": "init", "model": "qwen3.8-flash-next-q2_0", "session_id": "20261017_191633_b50f7d", "timestamp": 1792289793719}
+Hermes couldn't start the model connection: Model qwen3.8-flash-next-q2_0 has a
+context window of 32,768 tokens, which is below the minimum 64,000 required by
+Herm…. Your message was not sent. Run `hermes doctor` to check the setup, or
+/model to pick a different provider.
+{"type": "result", "session_id": "20261017_191633_b50f7d", "exit_code": 1, "text": "", "tokens": {"input": 0, "output": 0, "total": 0, "cache_read": 0, "cache_write": 0}, "duration_ms": 677, "error": "credentials or agent init failed", "timestamp": 1792289794396}

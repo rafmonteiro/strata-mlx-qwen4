@@ -218,6 +218,35 @@ default, and the memory is taken from the experts' on a Mac that does not hold t
 The benchmarks in `bench/` tokenize with llama.cpp's `llama-tokenize`, and `bench/compare_servers.py` starts
 `llama-server` and LM Studio's `lms` if they are installed.
 
+## Hermes on this Mac
+
+The local integration uses Strata's existing HTTP frontend and this MLX engine, with the draft head enabled.
+For a fresh installation after downloading the model and draft head:
+
+```sh
+git clone --depth 1 --branch v0.1.40 https://github.com/Niko1221/Strata.git ~/.cache/strata-mlx/Strata-http
+uv sync --frozen
+uv run python tools/connect_hermes.py
+hermes
+```
+
+The setup selects `strata-mlx` / `qwen3.8-flash-next-q2_0` in `~/.hermes/config.yaml`, keeping a private
+timestamped backup and the other providers. The API is `http://127.0.0.1:8083/v1`. A per-user macOS service
+starts on login, loads weights on demand, and unloads them after ten idle minutes. It uses
+`--expert-memory available` and disables thinking for this provider. Both sides declare 65,536 tokens:
+the installed Hermes version rejects contexts smaller than 64,000; full-context memory use is unmeasured here.
+
+Test the actual connection and a terminal-tool round trip:
+
+```sh
+uv run python bench/experiments/e52_hermes_connection.py
+```
+
+Run the HTTP server manually with `uv run python tools/serve_http.py` when the background service is stopped.
+Logs are in `~/.cache/strata-mlx/hermes/`. Stop the service with
+`launchctl bootout gui/$(id -u)/io.strata-mlx.hermes`; rerun `tools/connect_hermes.py` to start it again.
+The [connection record](docs/wiki/experiments/e52-hermes-connection.md) includes the tested conditions and limits.
+
 ## Not there
 
 Image input, several conversations decoded together, and the files other than Q2_0 and IQ3_S. Conversation

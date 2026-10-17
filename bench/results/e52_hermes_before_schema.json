@@ -1,0 +1,281 @@
+{
+  "purpose": "connectivity and tools, not a performance comparison",
+  "status": "ok",
+  "provider": "strata-mlx",
+  "base_url": "http://127.0.0.1:8083/v1",
+  "model": "qwen3.8-flash-next-q2_0",
+  "background_gpu_work": "Desktop applications left open; not measured.",
+  "initial_health": {
+    "status": "ok",
+    "max_context": 65536,
+    "model": "qwen3.8-flash-next-q2_0",
+    "images": false,
+    "api_key": false,
+    "loaded": false,
+    "service": "strata"
+  },
+  "load": {
+    "status": "loaded",
+    "service": "strata",
+    "model": "qwen3.8-flash-next-q2_0",
+    "loaded": true,
+    "auto_load": true,
+    "structured_output": {
+      "formats": [
+        "json_object",
+        "json_schema"
+      ],
+      "method": "prompt_and_validate",
+      "constrained_decoding": false,
+      "stream_buffered": true
+    },
+    "engine": "0.0.1-mlx",
+    "started": 1792289821,
+    "uptime_s": 59,
+    "cache_max_tokens": 65536,
+    "context": {
+      "native": 65536,
+      "max_positions": 65536
+    },
+    "concurrency": {
+      "serving": 1,
+      "requested": 1
+    },
+    "dialects": [
+      "/v1/chat/completions",
+      "/v1/messages",
+      "/v1/responses"
+    ],
+    "vision": {
+      "enabled": false,
+      "available": false,
+      "error": null
+    },
+    "activity": {
+      "requests": 0,
+      "in_flight": 0,
+      "last_request_at": 1792289880
+    },
+    "last_timings": null,
+    "vram": {
+      "elastic": false
+    },
+    "machine": {
+      "at": 1792289880,
+      "gpu": null,
+      "ram": null
+    }
+  },
+  "http_files_after_drop_gb": {
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf": 0.0,
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf": 0.0
+  },
+  "http_stream_chunks": [
+    {
+      "id": "chatcmpl-8df3ffa2cf924a15a581a7c7",
+      "object": "chat.completion.chunk",
+      "created": 1792289881,
+      "model": "qwen3.8-flash-next-q2_0",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "role": "assistant",
+            "content": ""
+          },
+          "finish_reason": null
+        }
+      ]
+    },
+    {
+      "id": "chatcmpl-8df3ffa2cf924a15a581a7c7",
+      "object": "chat.completion.chunk",
+      "created": 1792289881,
+      "model": "qwen3.8-flash-next-q2_0",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "content": "STR"
+          },
+          "finish_reason": null
+        }
+      ]
+    },
+    {
+      "id": "chatcmpl-8df3ffa2cf924a15a581a7c7",
+      "object": "chat.completion.chunk",
+      "created": 1792289881,
+      "model": "qwen3.8-flash-next-q2_0",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "content": "ATA"
+          },
+          "finish_reason": null
+        }
+      ]
+    },
+    {
+      "id": "chatcmpl-8df3ffa2cf924a15a581a7c7",
+      "object": "chat.completion.chunk",
+      "created": 1792289881,
+      "model": "qwen3.8-flash-next-q2_0",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "content": "_HTTP"
+          },
+          "finish_reason": null
+        }
+      ]
+    },
+    {
+      "id": "chatcmpl-8df3ffa2cf924a15a581a7c7",
+      "object": "chat.completion.chunk",
+      "created": 1792289881,
+      "model": "qwen3.8-flash-next-q2_0",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "content": "_OK"
+          },
+          "finish_reason": null
+        }
+      ]
+    },
+    {
+      "id": "chatcmpl-8df3ffa2cf924a15a581a7c7",
+      "object": "chat.completion.chunk",
+      "created": 1792289881,
+      "model": "qwen3.8-flash-next-q2_0",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {},
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 19,
+        "completion_tokens": 5,
+        "total_tokens": 24,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 19,
+        "prompt_ms": 2862.3,
+        "prompt_per_token_ms": 150.647,
+        "prompt_per_second": 6.6,
+        "predicted_n": 5,
+        "predicted_ms": 585.0,
+        "predicted_per_token_ms": 117.0,
+        "predicted_per_second": 8.5,
+        "draft_n": 4,
+        "draft_n_accepted": 3
+      }
+    }
+  ],
+  "http_text": "STRATA_HTTP_OK",
+  "hermes_files_after_drop_gb": {
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf": 0.0,
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf": 0.0
+  },
+  "hermes_argv": [
+    "hermes",
+    "chat",
+    "--oneshot",
+    "--format",
+    "stream-json",
+    "--ignore-rules",
+    "--toolsets",
+    "terminal",
+    "--reasoning",
+    "none",
+    "--max-turns",
+    "3",
+    "--run-budget",
+    "600",
+    "--in",
+    "/Users/raf/.cache/strata-mlx/hermes/smoke-workspace",
+    "--query",
+    "Use the terminal tool to run exactly: printf 'STRATA_HERMES_OK\\n' . Then reply exactly STRATA_HERMES_OK. Do not use any other tools."
+  ],
+  "hermes_exit_code": 0,
+  "hermes_events": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "model": "qwen3.8-flash-next-q2_0",
+      "session_id": "20261017_191807_370cd6",
+      "timestamp": 1792289887945
+    },
+    {
+      "type": "tool_use",
+      "name": "terminal",
+      "input": {
+        "command": "printf 'STRATA_HERMES_OK\\n'"
+      },
+      "timestamp": 1792289921368
+    },
+    {
+      "type": "tool_result",
+      "name": "terminal",
+      "output": "{\"output\": \"STRATA_HERMES_OK\", \"exit_code\": 0, \"error\": null}",
+      "duration_ms": 369,
+      "is_error": false,
+      "timestamp": 1792289921716
+    },
+    {
+      "type": "text",
+      "text": "\n\nSTR",
+      "timestamp": 1792289925449
+    },
+    {
+      "type": "text",
+      "text": "ATA",
+      "timestamp": 1792289925984
+    },
+    {
+      "type": "text",
+      "text": "_H",
+      "timestamp": 1792289925986
+    },
+    {
+      "type": "text",
+      "text": "ERM",
+      "timestamp": 1792289925987
+    },
+    {
+      "type": "text",
+      "text": "ES",
+      "timestamp": 1792289925988
+    },
+    {
+      "type": "text",
+      "text": "_OK",
+      "timestamp": 1792289926450
+    },
+    {
+      "type": "result",
+      "session_id": "20261017_191807_370cd6",
+      "exit_code": 0,
+      "text": "STRATA_HERMES_OK",
+      "tokens": {
+        "input": 4254,
+        "output": 42,
+        "total": 8543,
+        "cache_read": 4247,
+        "cache_write": 0
+      },
+      "duration_ms": 38550,
+      "timestamp": 1792289926496
+    }
+  ]
+}

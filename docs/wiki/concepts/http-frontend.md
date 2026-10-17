@@ -1,0 +1,39 @@
+---
+id: http-frontend
+kind: component
+area: conversations
+status: current
+---
+# The HTTP frontend
+
+## What it is
+
+The boundary between a chat client and the engine's token-ID line protocol. The frontend renders the model's
+chat template, tokenizes messages and tool definitions, and converts generated tool markup to API tool calls.
+
+## In this engine
+
+`tools/serve_http.py:main` runs the unmodified Strata v0.1.40 HTTP server from its pinned checkout against
+`strata_mlx/serve.py:main`. `tools/connect_hermes.py:configure` selects this endpoint in Hermes and preserves
+other providers; `tools/connect_hermes.py:install_service` installs the per-user macOS launch agent.
+
+## Relations
+
+- depends-on → [[available-memory]]: the local service caps experts against the memory available at startup; on the tested desktop the budget was 0.5 GB, then 3.1 GB after restarting, against the rule's 6.9 GB [e52]
+
+## What we know
+
+- Hermes's installed version refuses a declared context below 64,000 tokens, including an otherwise working
+  32,768-token endpoint. The service and provider both declare 65,536; a real Hermes terminal-tool round trip
+  then succeeds against Q2_0 with the draft head on this 24 GiB M4 Pro [e52].
+- OpenAI streaming text and tool-call/result replay work through Strata's existing parser; a tokenizer
+  extracted directly from this GGUF passes its 16-string round-trip check [e52].
+- The service binds only 127.0.0.1:8083, starts with its model unloaded, and unloads weights after 600 idle
+  seconds. The provider's template kwargs disable thinking. The model loads again on the next request [e52].
+- JSON Schema validation requires the Python `jsonschema` package in the frontend's interpreter. It is now a
+  project dependency; merely parsing an object is weaker than checking its schema [e52].
+
+## Open questions
+
+- A successful short tool round trip does not establish long autonomous-session reliability, full-context
+  memory use, every tool schema or vision support. This engine's endpoint is text-only.

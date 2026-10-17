@@ -20,7 +20,7 @@ flowchart LR
   answers -- 5 --> across
   answers -- 2 --> precision
   conversations -- 1 --> answers
-  conversations -- 4 --> memory
+  conversations -- 5 --> memory
   conversations -- 1 --> precision
   memory -- 3 --> answers
   memory -- 1 --> precision
@@ -113,7 +113,7 @@ flowchart LR
 
 ## Memory and smaller Macs
 
-13 concepts, 38 relations touching them.
+13 concepts, 39 relations touching them.
 
 ```mermaid
 flowchart LR
@@ -136,6 +136,7 @@ flowchart LR
   decode_pass["A decode pass"]
   exactness["Exactness"]
   gpu_idle["The GPU after a rest"]
+  http_frontend["The HTTP frontend"]
   kept_floats["The floats kept for prompts"]
   ngram_table["The n-gram table"]
   prompt_chunk["A prompt read in chunks"]
@@ -151,6 +152,7 @@ flowchart LR
   expert_store -- limited-by --> ssd_reads
   expert_store -- depends-on --> memory_rule
   gpu_idle -- depends-on --> memory_rule
+  http_frontend -- depends-on --> available_memory
   kept_floats -- costs --> memory_rule
   layer_major_prefill -- depends-on --> expert_store
   layer_major_prefill -- depends-on --> exactness
@@ -193,7 +195,7 @@ flowchart LR
   classDef metric fill:#e0f2fe,stroke:#555
   class swapping metric
   classDef elsewhere fill:#ffffff,stroke:#aaa,stroke-dasharray:4 3,color:#777
-  class attention_cache,checkpoints,conversation_parking,decode_pass,exactness,gpu_idle,kept_floats,ngram_table,prompt_chunk,stopping elsewhere
+  class attention_cache,checkpoints,conversation_parking,decode_pass,exactness,gpu_idle,http_frontend,kept_floats,ngram_table,prompt_chunk,stopping elsewhere
 ```
 
 | from | relation | to | evidence |
@@ -287,16 +289,18 @@ flowchart LR
 
 ## Conversations
 
-6 concepts, 12 relations touching them.
+7 concepts, 13 relations touching them.
 
 ```mermaid
 flowchart LR
   attention_cache["The attention caches"]
   checkpoints["Checkpoints"]
   conversation_parking["Parked conversations"]
+  http_frontend["The HTTP frontend"]
   recurrent_state["The recurrent state"]
   session_files["A conversation on disk"]
   stopping["Stopping a request"]
+  available_memory["Available memory at start"]
   decode_pass["A decode pass"]
   exactness["Exactness"]
   layer_major_prefill["A prompt read a layer at a time"]
@@ -308,19 +312,20 @@ flowchart LR
   conversation_parking -- depends-on --> checkpoints
   conversation_parking -- costs --> memory_rule
   conversation_parking -- depends-on --> exactness
+  http_frontend -- depends-on --> available_memory
   recurrent_state -- costs --> conversation_parking
   recurrent_state -- depends-on --> checkpoints
   session_files -- depends-on --> recurrent_state
   stopping -- depends-on --> layer_major_prefill
   stopping -- depends-on --> recurrent_state
   classDef component fill:#dbeafe,stroke:#555
-  class attention_cache,session_files component
+  class attention_cache,http_frontend,session_files component
   classDef concept fill:#f3f4f6,stroke:#555
   class recurrent_state concept
   classDef mechanism fill:#dcfce7,stroke:#555
   class checkpoints,conversation_parking,stopping mechanism
   classDef elsewhere fill:#ffffff,stroke:#aaa,stroke-dasharray:4 3,color:#777
-  class decode_pass,exactness,layer_major_prefill,memory_rule elsewhere
+  class available_memory,decode_pass,exactness,layer_major_prefill,memory_rule elsewhere
 ```
 
 | from | relation | to | evidence |
@@ -332,6 +337,7 @@ flowchart LR
 | [Parked conversations](concepts/conversation-parking.md) | depends-on | [Checkpoints](concepts/checkpoints.md) | yumvopms (a807601) |
 | [Parked conversations](concepts/conversation-parking.md) | costs | [The memory rule](concepts/memory-rule.md) | yumvopms (a807601) |
 | [Parked conversations](concepts/conversation-parking.md) | depends-on | [Exactness](concepts/exactness.md) | yumvopms (a807601) |
+| [The HTTP frontend](concepts/http-frontend.md) | depends-on | [Available memory at start](concepts/available-memory.md) | e52 |
 | [The recurrent state](concepts/recurrent-state.md) | costs | [Parked conversations](concepts/conversation-parking.md) | yumvopms (a807601) |
 | [The recurrent state](concepts/recurrent-state.md) | depends-on | [Checkpoints](concepts/checkpoints.md) | ROADMAP: Done |
 | [A conversation on disk](concepts/session-files.md) | depends-on | [The recurrent state](concepts/recurrent-state.md) | ROADMAP: Done |
@@ -443,3 +449,4 @@ Colours by kind: component #dbeafe, concept #f3f4f6, constraint #fee2e2, hardwar
 | [e49: a real request on a 24 GB M4 Pro](experiments/e49-m4-pro-request.md) | gpu-generation, expert-store, memory-rule, swapping |
 | [e50: a draft-enabled request on a 24 GB M4 Pro](experiments/e50-m4-pro-draft-request.md) | draft-window, guess-acceptance, expert-store, swapping |
 | [e51: a longer coding task on the 24 GB M4 Pro](experiments/e51-m4-pro-coding.md) | guess-acceptance, draft-window, measurement-noise |
+| [e52: Hermes connected through Strata's HTTP frontend](experiments/e52-hermes-connection.md) | http-frontend, available-memory |

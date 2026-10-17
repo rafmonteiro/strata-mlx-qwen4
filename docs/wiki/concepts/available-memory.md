@@ -26,6 +26,11 @@ constant cannot: other programs holding more than the rule leaves them.
 
 ## What we know
 
+- The Hermes HTTP service on the actual 24 GiB M4 Pro uses `available`: with 2.4 GB free and 7.1 GB file
+  cache at startup it selected the 0.5 GB floor, against the rule's 6.9 GB; another load with 8.2 GB free plus
+  5.2 GB file cache selected 3.1 GB. The short HTTP and Hermes tool checks succeed. This demonstrates the
+  startup-dependent budget, not zero swap traffic or the best speed [e52].
+
 - Counted after loading, the first version took 9 GB of the model's own just-read files as available; they were
   given up within 20 s, with no swap [ooosmwnq].
 - Kept an option: it buys no swapping and steadier answers (15.9-17.7 tok/s against 10.8-24.7 with the fixed

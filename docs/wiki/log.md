@@ -2,6 +2,10 @@
 
 > 中文摘要:知识库的变更记录,最新的在前。每行写日期、jj change ID、改了哪些页、依据什么。
 
+- 2026-10-17 · [qyrzvspp] · e52: Hermes uses the local draft-enabled model through pinned Strata HTTP,
+  verified SSE and an actual terminal-tool round trip. http-frontend (new), available-memory. Hermes refuses
+  32K declared context; both ends now use 65,536. Added loopback launchd service, private config backups,
+  provider-preservation tests, and JSON Schema validation dependency; native engine unchanged.
 - 2026-10-17 · [rtvzulmy] · e51: harder coding task on the actual 24 GiB M4 Pro with drafts: 871 input tokens,
   3,090 output, 13.19 tok/s, 17.25 s first token, 84.0% acceptance; unedited code passes 116/119 checks,
   failing cycle witnesses. guess-acceptance, draft-window, measurement-noise. Prompt, verifier, output and
