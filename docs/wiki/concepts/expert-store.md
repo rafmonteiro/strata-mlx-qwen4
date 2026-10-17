@@ -27,6 +27,11 @@ most (`strata_mlx/paged.py:preload`), by the engine's profile and then the machi
 
 ## What we know
 
+- On a real 24 GiB M4 Pro, Q2_0 without the draft head gives the store an 8.5 GB budget and preloads 6,158
+  experts. With both files evicted after warm-up, a short request generates 110 tokens at 11.6 tok/s;
+  background applications stayed open and system swap grew 6.35 GiB. This is one request, not a steady-state
+  speed or evidence that its copied expert cache was cold [e49].
+
 - A token uses 480 of the 24,576 experts, not the same few. With the most used elsewhere in memory and the least
   recently used replaced, misses a token: 226 with 2.1 GB, 147 with 4.1, 66 with 8.3, 21 with 16.6
   [ROADMAP: Macs with 16, 24 and 32 GB].

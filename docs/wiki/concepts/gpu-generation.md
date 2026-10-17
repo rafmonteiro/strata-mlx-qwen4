@@ -26,6 +26,11 @@ Thresholds tuned on one machine: `strata_mlx/engine.py:FUSE_UPTO`, `strata_mlx/f
 
 ## What we know
 
+- A real 24 GiB M4 Pro on macOS 26.3.1, MLX 0.32.3, completes launcher warm-up and a 38-token Q2_0 prompt
+  without a draft head: 110 output tokens at 11.6 tok/s, 2.10 s to first token. This establishes compatibility
+  for that short-request path, not every kernel shape or a sustained speed; desktop apps remained open and
+  system swap use grew 6.35 GiB [e49].
+
 - MLX names the GPU's architecture (`mx.device_info()["architecture"]`): `applegpu_g16s` on the M4 Max, generation
   16; an M5 is generation 17, which is how MLX itself tells where the neural accelerators are. The hyper-connections'
   fusion limit is chosen by it: 8 from 17, 6 below [#9] [uvunqsoq].

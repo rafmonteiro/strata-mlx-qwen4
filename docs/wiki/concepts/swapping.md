@@ -26,6 +26,10 @@ Nothing in the engine sees it; `--check` and the [[memory-rule]] are meant to ke
 
 ## What we know
 
+- A real 24 GiB M4 Pro, macOS 26.3.1, Q2_0 without a draft head and desktop apps open: system swap usage
+  rose from 155.62 MiB to 6,653.44 MiB across startup and one short request (11.6 tok/s). This is occupancy,
+  not swap-out traffic or attribution to the engine; a successful short answer does not imply no pressure [e49].
+
 - What the engine loses first is its own memory compressed, not reads: as a 48 GB machine wired, with a full
   desktop, its store read next to nothing once filled and answers came at 10-15 tok/s, 31 GB of the process
   compressed or swapped out [e48].

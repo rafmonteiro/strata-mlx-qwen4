@@ -440,3 +440,4 @@ Colours by kind: component #dbeafe, concept #f3f4f6, constraint #fee2e2, hardwar
 | [e46: as a 48 GB machine, with the memory held](experiments/e46-held-as-48gb.md) | simulated-machine, swapping, system-reserve, measurement-noise |
 | [e47: as a 32 GB machine, the memory held but not wired](experiments/e47-held-as-32gb-unwired.md) | simulated-machine, swapping, measurement-noise |
 | [e48: as a 48 GB machine, the memory held and wired](experiments/e48-wired-as-48gb.md) | simulated-machine, swapping, system-reserve, expert-store |
+| [e49: a real request on a 24 GB M4 Pro](experiments/e49-m4-pro-request.md) | gpu-generation, expert-store, memory-rule, swapping |

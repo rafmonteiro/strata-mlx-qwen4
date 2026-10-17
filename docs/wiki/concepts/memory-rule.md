@@ -46,6 +46,10 @@ By the rule now (`--check`, Q2_0 / IQ3_S, share of the experts in memory) [xukwo
 - A real 32 GB Mac peaked at the experts' budget plus 8.4-8.6 GB of arrays in every run, as the rule counts; what
   it got wrong was what macOS held [#6].
 - The rule does not count the conversation itself: 30 KB a token, about 1 GB for 36,000 tokens.
+- The static check reserves the draft head, whereas an actual 24 GiB M4 Pro launcher run without it fits
+  8.5 GB of experts (against the check's 6.1 GiB with its conservative fixed allocations). That run answered
+  a short prompt, but system swap use grew 6.35 GiB with the desktop open; a larger runtime cache does not
+  establish that the machine has no memory pressure [e49].
 
 ## Superseded
 

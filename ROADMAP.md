@@ -982,3 +982,18 @@ Then measured the same way on the M5 Ultra by the pull request's author, against
 eight was 2.0 ms a pass faster at seven and eight tokens there, with Q2_0 and with IQ3_S, and the same below; the
 thread rule was no slower (0.25-0.34 ms faster at seven and eight). So the limit is chosen by the GPU's
 generation as MLX names it (`engine.gpu_generation`): 8 from 17 (an M5), 6 below.
+
+## A real 24 GB M4 Pro request (2026-10-17, e49)
+
+On this user's actual M4 Pro with 24 GiB, macOS 26.3.1 and MLX 0.32.3, Q2_0 without the draft head completes
+launcher warm-up and a real request. Startup to READY 38.73 s; 38 prompt tokens, 2.096 s to the first token,
+110 output tokens through the model's own end marker, 9.472 s server decode time (11.61 tok/s), 11.568 s total
+request time. The streamed rate after the first token was 11.51 tok/s. Both shards were evicted from the file
+cache immediately before the request; the engine retained its preloaded 8.5 GB expert cache.
+
+Desktop programs were left open, per-process GPU activity was not measured, and system swap in use rose from
+155.62 MiB to 6,653.44 MiB across startup and the request (+6.35 GiB). This proves the tested path works on
+macOS 26.3.1 and measures one short answer under this desktop's memory pressure, not sustained performance or
+the benefit of any setting. Reproduction, text, timestamped protocol and caveats are in
+`bench/experiments/e49_m4_pro_request.py`, `bench/results/e49_m4_pro_request.json`, and
+`docs/wiki/experiments/e49-m4-pro-request.md`.
