@@ -1,4 +1,4 @@
-"""One real, cold-file-cache request through the launcher; no draft head or settings comparison."""
+"""One real, cold-file-cache request through the launcher; not a controlled settings comparison."""
 
 import argparse
 import json
@@ -23,11 +23,12 @@ def command(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def main():
+def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=False):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--tokens", type=int, default=128)
-    parser.add_argument("--output", default="bench/results/e49_m4_pro_request.json")
+    parser.add_argument("--mtp", required=require_mtp, help="downloaded draft-head folder; enables speculation")
+    parser.add_argument("--output", default=default_output)
     args = parser.parse_args()
     output = ROOT / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -39,7 +40,8 @@ def main():
         "memory_bytes": int(command("sysctl", "-n", "hw.memsize")),
         "macos": command("sw_vers", "-productVersion"),
         "model": args.model,
-        "draft_head": False,
+        "draft_head": bool(args.mtp),
+        "mtp_path": args.mtp,
         "max_new_tokens": args.tokens,
         "background_processes": command("ps", "-Ao", "pid,comm,%cpu"),
         "background_gpu_work": "Desktop applications left open; per-process GPU usage not measured.",
@@ -66,7 +68,9 @@ def main():
     result.update(prompt=prompt, rendered_prompt=rendered, prompt_ids=ids, prompt_tokens=len(ids))
     paths = [f.path for f in shards(args.model)]
     del gguf
-    argv = [str(ROOT / "strata-mlx"), "--serve", "--native", args.model, "--spec", "1"]
+    argv = [str(ROOT / "strata-mlx"), "--serve", "--native", args.model, "--spec", "4" if args.mtp else "1"]
+    if args.mtp:
+        argv.extend(["--mtp", args.mtp])
     result["argv"] = argv
     lines = queue.Queue()
     process = None
@@ -129,6 +133,7 @@ def main():
                         generated_tokens=len(generated), generated_ids=generated,
                         response=tokenizer.decode(generated, skip_special_tokens=False),
                         finish_reason=fields[5], reused_tokens=int(fields[8]),
+                        accepted_draft_tokens=int(fields[6]), proposed_draft_tokens=int(fields[7]),
                         request_wall_s=at - sent, time_to_first_token_s=times[0] - sent,
                         server_prompt_s=prompt_s, server_decode_s=decode_s,
                         prompt_tokens_per_s=len(ids) / prompt_s,

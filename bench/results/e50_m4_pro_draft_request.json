@@ -1,0 +1,676 @@
+{
+  "date": "2026-10-17T10:20:21-0700",
+  "change": "knlpplyowvlp",
+  "chip": "Apple M4 Pro",
+  "memory_bytes": 25769803776,
+  "macos": "26.3.1",
+  "model": "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+  "draft_head": true,
+  "mtp_path": "/Users/raf/.cache/strata-mlx/mtp",
+  "max_new_tokens": 128,
+  "background_processes": "PID COMM              %CPU\n    1 /sbin/launchd      0.0\n  333 /usr/libexec/log   0.0\n  334 /usr/libexec/smd   0.0\n  335 /usr/libexec/Use   0.0\n  337 /System/Library/   0.0\n  338 /System/Library/   0.0\n  341 /usr/sbin/system   0.0\n  345 /usr/libexec/con   0.0\n  347 /System/Library/   0.0\n  348 /usr/libexec/IOM   0.0\n  352 /usr/libexec/rem   0.0\n  354 /usr/libexec/key   0.0\n  356 /System/Library/   0.0\n  358 /usr/libexec/wat   0.0\n  362 /System/Library/   0.0\n  364 /usr/libexec/ker   0.0\n  365 /usr/libexec/dis   0.0\n  368 /usr/libexec/cor   0.0\n  369 /usr/sbin/syslog   0.0\n  371 /usr/libexec/the   0.0\n  372 /System/Library/   0.0\n  373 /usr/libexec/xpr   0.0\n  374 /usr/libexec/ope   0.0\n  376 /System/Library/   0.0\n  377 /System/Library/   0.8\n  378 /usr/libexec/tim   0.0\n  379 /System/Library/   0.0\n  380 /usr/sbin/securi   0.0\n  382 /usr/libexec/loc   0.0\n  383 /usr/libexec/nes   0.0\n  385 autofsd            0.0\n  386 /usr/libexec/das   0.0\n  387 /System/Library/   0.0\n  388 /usr/libexec/cor   0.0\n  390 /usr/sbin/distno   0.0\n  394 /System/Library/   0.0\n  395 /System/Library/   0.0\n  396 /usr/sbin/Kernel   0.0\n  398 /usr/libexec/use   0.0\n  400 /usr/sbin/blueto   0.0\n  401 /usr/sbin/notify   0.0\n  403 /usr/libexec/cor   0.0\n  404 /usr/libexec/Air   0.0\n  405 /System/Library/   0.1\n  408 /System/Library/  12.8\n  409 /System/Library/   0.0\n  410 /usr/sbin/cfpref   0.0\n  413 /System/Library/   0.0\n  414 /usr/libexec/tru   0.0\n  415 /System/Library/   0.0\n  416 /usr/libexec/lsd   0.0\n  417 /usr/libexec/run   0.0\n  419 /System/Library/   0.0\n  420 /System/Library/   0.0\n  425 /usr/libexec/mob   0.0\n  427 /usr/sbin/coreau   0.1\n  429 /usr/sbin/mDNSRe   0.0\n  432 /usr/libexec/apf   0.0\n  433 /usr/libexec/nsu   0.0\n  434 /System/Library/   0.0\n  435 /usr/libexec/neh   0.0\n  436 /System/Library/   0.0\n  437 /usr/libexec/bio   0.0\n  438 /System/Library/   0.0\n  439 /usr/libexec/eli   0.0\n  445 /usr/libexec/App   0.0\n  468 /usr/sbin/distno   0.0\n  469 /usr/libexec/sec   0.0\n  484 /usr/libexec/sys   0.0\n  494 /usr/sbin/distno   0.0\n  500 /usr/libexec/air   0.0\n  503 /usr/sbin/distno   0.0\n  506 /usr/sbin/mDNSRe   0.0\n  508 /usr/libexec/sym   0.0\n  514 /System/Library/   0.0\n  516 /System/Library/   0.0\n  518 Core Audio Drive   0.0\n  520 /usr/libexec/aud   0.0\n  522 /System/Library/   0.0\n  523 /System/Library/   0.0\n  524 /usr/sbin/Wirele   0.0\n  526 zerotier-one       0.0\n  527 /Applications/Ju   0.0\n  528 /Applications/Fi   0.0\n  529 /Library/Privile   0.0\n  533 /usr/libexec/fin   0.0\n  534 /System/Library/   0.0\n  535 /usr/libexec/aud   0.0\n  536 /usr/sbin/distno   0.0\n  538 /usr/libexec/com   0.0\n  540 /usr/libexec/cam   0.0\n  541 /System/Library/   0.0\n  542 /usr/libexec/mod   0.0\n  545 /usr/libexec/aud   0.0\n  555 /System/Library/   0.0\n  557 Core Audio Drive   0.0\n  558 /usr/libexec/mob   0.0\n  559 Core Audio Drive   0.0\n  561 /usr/libexec/ros   0.0\n  565 Core Audio Drive   0.0\n  567 /usr/libexec/ane   0.0\n  569 /System/Library/   0.0\n  570 Core Audio Drive   0.0\n  572 /System/Library/   0.0\n  573 /usr/sbin/distno   0.0\n  580 /usr/sbin/distno   0.0\n  582 /System/Library/   0.0\n  587 /System/Library/   0.0\n  588 /usr/sbin/distno   0.0\n  592 /System/Library/   0.0\n  594 /System/Library/   0.1\n  595 /System/Library/   0.6\n  599 /usr/sbin/distno   0.0\n  605 /System/Library/   0.0\n  607 /usr/libexec/sea   0.0\n  609 /usr/sbin/distno   0.0\n  611 /usr/sbin/cfpref   0.0\n  612 /usr/sbin/distno   0.0\n  614 /usr/libexec/Use   0.0\n  620 /usr/sbin/univer   0.0\n  621 /usr/libexec/kno   0.0\n  623 /usr/libexec/pbo   0.0\n  624 /usr/libexec/con   0.0\n  625 /System/Library/   0.0\n  626 /System/Library/   0.0\n  627 /usr/libexec/lsd   0.0\n  628 /usr/libexec/lin   0.0\n  630 /System/Library/   0.0\n  632 /System/Library/   0.0\n  635 /System/Library/   0.0\n  636 /usr/libexec/nsu   0.0\n  637 /System/Library/   0.0\n  638 /usr/libexec/rap   0.2\n  639 /System/Library/   0.0\n  640 /usr/sbin/userno   0.0\n  641 /usr/libexec/rou   0.0\n  646 /System/Library/   0.0\n  647 /usr/libexec/sec   0.0\n  648 /Library/Applica   0.0\n  650 /System/Library/   0.0\n  652 /System/Library/   0.0\n  654 /System/Library/   0.0\n  656 /System/Library/   0.0\n  657 /System/Library/   0.0\n  658 /usr/sbin/distno   0.0\n  659 /System/Library/   0.0\n  660 /usr/libexec/tru   0.0\n  661 /System/Library/   0.0\n  662 /usr/sbin/fileco   0.0\n  663 /System/Library/   0.0\n  666 /usr/libexec/Con   0.3\n  667 /System/Library/   0.0\n  668 /System/Library/   0.0\n  669 /System/Library/   0.0\n  670 /System/Library/   0.0\n  671 automountd         0.0\n  672 /System/Library/   0.0\n  673 /System/Library/   0.0\n  674 /System/Library/   0.0\n  675 /System/Library/   0.0\n  677 /System/Library/   0.0\n  678 /System/Library/   0.0\n  680 /usr/libexec/sha   0.1\n  682 /System/Library/   0.0\n  685 /System/Library/   0.0\n  686 /System/Library/   0.0\n  687 /System/Library/   0.0\n  693 /System/Library/   0.0\n  697 /System/Library/   0.0\n  700 /System/Library/   0.0\n  701 /System/Library/   0.0\n  703 /Applications/Cl   0.0\n  706 /usr/libexec/wif   0.0\n  709 /System/Library/   0.0\n  710 /System/Library/   0.0\n  711 /System/Library/   0.0\n  712 /usr/libexec/int   0.0\n  719 /usr/libexec/nea   0.0\n  720 /System/Library/   0.0\n  724 /usr/libexec/rep   0.0\n  726 /System/Library/   0.0\n  729 /System/Library/   0.0\n  735 /System/Library/   0.0\n  741 /System/Library/   0.0\n  743 /System/Library/   0.0\n  745 /System/Library/   0.0\n  747 /System/Library/   0.0\n  748 /usr/libexec/net   0.0\n  750 /usr/libexec/due   0.0\n  756 /System/Library/   0.0\n  757 /usr/libexec/rtc   0.0\n  759 /System/Library/   0.0\n  761 /System/Library/   0.0\n  762 /usr/sbin/netbio   0.0\n  763 /System/Library/   0.0\n  766 /System/Library/   0.0\n  768 /usr/sbin/distno   0.0\n  773 /System/Library/   0.0\n  774 /System/Library/   0.0\n  775 /System/Library/   0.0\n  787 /System/Library/   0.0\n  788 /System/Library/   0.0\n  792 /System/Library/   0.0\n  798 /System/Library/   0.0\n  800 /usr/libexec/avc   0.0\n  801 /System/Library/   0.0\n  806 /System/Library/   0.0\n  807 /usr/libexec/sea   0.0\n  810 /System/Library/   0.0\n  812 /System/Library/   0.0\n  816 com.macpaw.Clean   0.0\n  818 /System/Library/   0.0\n  819 /Applications/Al   0.0\n  821 /System/Library/   0.0\n  822 /System/Library/   0.0\n  823 Contents/Resourc   0.0\n  824 /Library/Privile   0.0\n  831 /System/Library/   0.0\n  832 /usr/bin/osascri   0.0\n  834 com.macpaw.Clean   0.3\n  835 /System/Library/   0.0\n  836 /System/Library/   0.0\n  839 /System/Library/   0.0\n  840 /Applications/Sp   0.1\n  842 /System/Library/   0.0\n  844 /System/Library/   0.0\n  847 /System/Library/   0.0\n  848 /Applications/Ha   0.0\n  849 /System/Library/   0.0\n  852 /System/Library/   0.0\n  854 /Applications/Ta   0.0\n  857 /usr/libexec/gam   0.0\n  859 /usr/libexec/wif   0.0\n  871 /Applications/Ju   0.0\n  874 /System/Library/   0.0\n  879 /System/Applicat   0.0\n  886 /Library/SystemE   0.0\n  892 /usr/libexec/iou   0.0\n  893 /System/Library/   0.0\n  894 /usr/sbin/distno   0.0\n  898 /usr/libexec/Sid   0.0\n  899 /System/Library/   0.0\n  903 /Users/raf/.herm   0.0\n  929 /usr/sbin/distno   0.0\n  932 /Library/Privile   0.0\n  940 /Library/Privile   0.0\n  942 /usr/sbin/BTLESe   0.0\n  944 /System/Library/   0.0\n  950 /usr/sbin/distno   0.0\n  954 /System/Library/   0.0\n  956 /usr/sbin/distno   0.0\n  957 /usr/libexec/mil   0.0\n  965 /System/Library/   0.0\n  966 /usr/sbin/distno   0.0\n  971 /System/Library/   0.0\n  972 /System/Library/   0.0\n  981 /System/Library/   0.0\n  983 /usr/sbin/distno   0.0\n  984 /System/Library/   0.0\n  985 /System/Library/   0.0\n  993 /Users/raf/.herm   0.2\n 1014 /System/Library/   0.0\n 1036 /usr/sbin/system   0.0\n 1043 /System/Library/   0.0\n 1055 /System/Library/   0.0\n 1063 /System/Library/   0.0\n 1065 /System/Applicat   0.0\n 1066 /System/Volumes/   0.0\n 1067 /System/Applicat   0.0\n 1068 /System/Applicat   0.0\n 1070 /System/Library/   0.0\n 1072 /System/Library/   0.0\n 1077 /System/Library/   0.0\n 1115 /System/Library/   0.0\n 1123 /usr/libexec/tip   0.0\n 1131 /usr/sbin/distno   0.0\n 1148 /System/Library/   0.0\n 1152 /System/Library/   0.0\n 1153 /System/Cryptexe   0.0\n 1175 /System/Library/   0.0\n 1178 /System/Cryptexe   0.0\n 1180 /System/Library/   0.0\n 1181 /System/Library/   0.0\n 1185 /System/Library/   0.0\n 1186 /System/Library/   0.0\n 1198 /Library/Apple/S   0.0\n 1199 /Library/Develop   0.0\n 1209 /Library/Develop   0.0\n 1211 /usr/libexec/dis   0.0\n 1228 /Library/Develop   0.0\n 1247 /System/Library/   0.0\n 1308 /System/Library/   0.0\n 1339 /System/Library/   0.0\n 1365 /usr/sbin/distno   0.0\n 1410 /System/Applicat   0.0\n 1439 /System/Library/   0.0\n 1474 /Applications/Am   0.0\n 3177 /System/Applicat   0.0\n 3178 /System/Library/   0.0\n 3366 /System/Library/   0.0\n 3367 /System/Library/   0.0\n 4203 /System/Library/   0.0\n 4234 /Applications/Di   0.0\n 4237 /Applications/Di   0.0\n 4238 /Applications/Di   0.0\n 4240 /Applications/Di   0.0\n 4260 /Applications/Di   1.1\n 4274 /Applications/Di   0.0\n 4275 /Applications/Di   0.0\n 4314 /System/Library/   0.0\n 4393 /System/Library/   0.0\n 4429 /System/Library/   0.0\n 4430 /System/Library/   0.0\n 4431 /System/Library/   0.0\n 4438 /Applications/Vi   0.0\n 4440 /Applications/Vi   0.0\n 4441 /Applications/Vi   0.0\n 4442 /Applications/Vi   0.0\n 4445 /Applications/Vi   0.0\n 4685 /Applications/Vi   0.0\n 4686 /Applications/Vi   0.0\n 5012 /Applications/Vi   0.0\n 5013 /Applications/Vi   0.0\n 5036 /Applications/Vi   0.0\n 5164 /Applications/Vi   0.0\n 5659 /Applications/Vi   0.0\n 5662 /Users/raf/.vsco   0.0\n 5671 /Applications/Vi   0.0\n 5795 /Applications/Pa   0.0\n 5841 /System/Library/   0.0\n 5905 /Applications/Pa   0.0\n 5907 /bin/bash          0.0\n 5980 /Applications/Pa   0.0\n 5987 /bin/bash          0.0\n 6146 /Applications/Pa   0.0\n 6170 /usr/libexec/Int   0.0\n 6306 /usr/libexec/dhc   0.0\n 6465 /Applications/Vi   0.0\n 6466 /Applications/Vi   0.0\n 6467 /Applications/Vi   0.0\n 6837 /Users/raf/.vsco   0.0\n 7051 /Users/raf/.vsco   0.2\n 7230 node               0.0\n 7270 /Applications/Vi   0.0\n 7933 /Users/raf/.vsco   0.6\n 7969 node               0.0\n 8146 /Users/raf/.vsco   0.3\n 8168 node               0.0\n 8287 /Users/raf/.vsco   1.3\n 8307 node               0.0\n 8390 /usr/libexec/fee   0.0\n10373 /usr/libexec/nfc   0.0\n10400 /System/Library/   0.0\n10834 /System/Library/   0.0\n11079 /System/Library/   0.0\n11321 /System/Library/   0.0\n11563 /usr/libexec/ses   0.0\n11564 /usr/libexec/dir   0.0\n11710 /System/Library/   0.0\n11763 /usr/libexec/log   0.0\n12903 /System/Library/   0.0\n13010 /System/Library/   0.0\n13011 /System/Library/   0.0\n13017 /System/Library/   0.0\n16561 /System/Library/   0.0\n16563 /System/Library/   0.0\n16572 /usr/libexec/pro   0.0\n18267 /System/Library/   0.0\n20687 /System/Library/   0.0\n20700 /usr/libexec/amf   0.0\n20813 /System/Library/   0.0\n22034 /bin/zsh           0.0\n23412 /System/Applicat   0.0\n23460 /System/Library/   0.0\n23734 /System/Library/   0.0\n24395 /System/Library/   0.0\n24682 /Applications/Sp   0.0\n24683 /Users/raf/Libra   0.0\n24820 /System/Library/   0.0\n24865 /System/Library/   0.0\n26033 /Applications/Vi   0.0\n26081 /Applications/Vi   0.0\n26262 /Library/Develop   0.0\n26305 /System/Library/   0.0\n26353 /System/Library/   0.0\n26374 /Applications/Vi   0.0\n26431 /System/Library/   0.0\n27017 sleep              0.0\n27207 sleep              0.0\n27290 sleep              0.0\n27296 uv                 0.0\n27299 sleep              0.0\n27339 /Users/raf/ai/st   0.0\n27375 ps                 0.0\n28207 /System/Library/   0.0\n28330 /usr/libexec/inp   0.0\n30357 /Applications/Vi   0.0\n30610 /usr/libexec/mic   0.0\n30667 /Applications/Vi   0.0\n30671 /Users/raf/.vsco   0.0\n30678 /Applications/Vi   0.0\n30679 /Applications/Vi   0.0\n30739 /Users/raf/.vsco   0.0\n30909 /Applications/Vi   0.0\n30928 /Users/raf/Proje   0.0\n30929 /Users/raf/Proje   0.0\n30952 /System/Library/   0.0\n31047 /Applications/Vi   0.0\n31083 /Applications/Vi   0.0\n31356 /Applications/Vi   0.0\n31395 /Applications/Vi   0.0\n31500 /System/Library/   0.0\n31724 /Applications/Ch   0.0\n31814 /Applications/Vi   0.0\n32372 /System/iOSSuppo   0.0\n32712 /Applications/Vi   0.0\n33857 /System/Library/   0.0\n33975 /System/Library/   0.0\n34483 /Applications/Ch   0.1\n34509 /Applications/Ch   0.0\n34511 /Applications/Ch   0.0\n34525 /Applications/Ch   0.2\n34526 /Applications/Ch   0.0\n34531 /Applications/Ch   0.0\n34766 /System/Library/   0.0\n34771 /System/Library/   0.0\n34907 /Applications/Ch   0.0\n34910 /Applications/Ch   0.0\n34911 /Applications/Ch   0.0\n34912 /Applications/Ch   0.0\n34922 /Applications/Ch   0.0\n34956 /Users/raf/.code   0.0\n34957 /System/Library/   0.0\n34968 /Applications/Ch   0.0\n35008 /Applications/Ch   0.1\n35010 /Applications/Ch   0.0\n35066 /Applications/Ch   0.0\n35168 /System/Applicat   0.0\n36127 /Applications/Ch   0.0\n36129 /System/Library/   0.0\n36179 /Applications/Ch   0.0\n36604 /System/Library/   0.0\n37699 /Applications/Ch   0.0\n37700 /Applications/Ch   0.0\n37701 /Applications/Ch   0.0\n37702 /Applications/Ch   0.0\n37762 /Applications/Ch   0.0\n37768 /Applications/Ch   0.0\n38319 /usr/libexec/Per   0.0\n38706 /System/Library/   0.0\n41410 /usr/libexec/fil   0.0\n41411 /System/Library/   0.0\n41412 /System/Cryptexe   0.0\n41420 /System/Library/   0.0\n41456 /usr/libexec/sto   0.0\n41458 /usr/libexec/fsk   0.0\n42541 /Applications/Ch   0.0\n42542 /Users/raf/Libra   0.0\n42546 /usr/libexec/ane   0.0\n43415 /System/Library/   0.0\n43416 /usr/libexec/hid   0.0\n44067 /System/Library/   0.0\n45722 /usr/bin/ssh-age   0.0\n45759 keyboxd            0.0\n45812 gpg-agent          0.0\n45813 scdaemon           0.0\n47327 /System/Volumes/   0.0\n47328 /System/Library/   0.0\n47359 /Applications/An   0.0\n47361 /usr/libexec/adp   0.0\n47364 /System/Library/   0.0\n47366 /System/Library/   0.0\n47370 /Applications/An   0.0\n47371 /Applications/An   0.0\n47401 /System/Library/   0.0\n48100 /Applications/Cl   0.6\n48174 /Library/Privile   0.0\n48481 /System/Library/   0.0\n48673 /System/Library/   0.0\n48777 /System/Library/   0.0\n48810 /usr/libexec/fsk   0.0\n50767 cilium             0.0\n51529 /usr/sbin/system   0.0\n51617 /usr/libexec/cou   0.0\n51618 /System/Library/   0.0\n52110 /System/Library/   0.0\n52135 /System/Library/   0.0\n52192 /usr/libexec/osp   0.0\n52221 /usr/libexec/onl   0.0\n52482 /usr/sbin/BTLESe   0.0\n52483 /usr/libexec/sys   0.0\n52644 /System/Library/   0.0\n52961 cloudphotod        0.0\n52962 /usr/libexec/nea   0.0\n53041 /System/Library/   0.0\n53042 /usr/libexec/sec   0.0\n53070 /System/Library/   0.0\n53072 /System/Library/   0.0\n53073 /System/Library/   0.0\n53154 /System/Library/   0.0\n53232 /System/Library/   0.0\n53809 /System/Library/   0.0\n54492 /System/Cryptexe   0.0\n55508 /System/Library/   0.0\n55536 /System/Library/   0.0\n55730 /usr/libexec/sep   0.0\n56023 /System/Library/   0.0\n56024 /System/Library/   0.0\n56169 /System/Library/   0.0\n56170 /System/Library/   0.0\n57019 /System/Library/   0.0\n57020 /usr/libexec/NRD   0.0\n57024 /System/Library/   0.0\n57067 /System/Library/   0.0\n57097 /System/Library/   0.0\n57099 /System/Library/   0.0\n58058 /System/Library/   0.0\n60921 /System/Cryptexe   0.0\n60947 /System/Library/   0.0\n61004 /usr/libexec/san   0.0\n61026 /System/Library/   0.0\n62737 /System/Library/   0.0\n64412 /System/Library/   0.0\n64414 /usr/libexec/dmd   0.0\n66367 /usr/libexec/rem   0.0\n68154 /usr/libexec/Pow   0.0\n69211 /System/Volumes/   0.2\n69212 /System/Library/   0.0\n69218 /System/Library/   0.0\n69220 /System/Library/   0.0\n69221 /System/Library/   0.0\n69222 /Applications/Pa   0.1\n69231 /System/Library/   0.0\n69242 /System/Library/   0.0\n69313 /System/Volumes/   0.0\n69320 /System/Library/   0.0\n69326 /System/Library/   0.0\n69328 /System/Library/   0.0\n69329 /System/Cryptexe   0.0\n69330 /System/Library/   0.0\n69331 /System/Library/   0.0\n69333 /System/Library/   0.0\n69525 /System/Library/   0.0\n69550 /usr/libexec/pkd   0.0\n69648 /System/Library/   0.0\n69650 /System/Library/   0.0\n69721 /System/Library/   0.0\n69908 /System/Library/   0.0\n70356 /System/Library/   0.0\n71294 /usr/libexec/pow   0.0\n72031 /usr/libexec/wif   0.0\n72186 /System/Library/   0.0\n73064 /usr/sbin/spindu   0.0\n73099 /System/Library/   0.0\n73614 /System/Library/   0.0\n74239 /System/Library/   0.0\n74270 /Applications/cm   3.1\n74300 /System/Library/   0.0\n74315 /System/Library/   0.0\n77189 /Applications/Vi   0.0\n78013 /usr/libexec/mma   0.0\n78015 /System/Library/   0.0\n78016 /System/Library/   0.0\n78021 /System/Library/   0.0\n78800 /usr/libexec/ass   0.0\n78814 /System/Library/   0.0\n78839 /System/Library/   0.0\n79077 /usr/libexec/mlh   0.0\n79209 /usr/libexec/tra   0.0\n80295 /System/Library/   0.0\n80297 /System/Library/   0.0\n80478 /System/Library/   0.0\n81044 /System/Library/   0.0\n82365 /Applications/Ch   0.0\n82366 /Applications/Ch   0.0\n83753 /System/Library/   0.0\n84478 /usr/libexec/bet   0.0\n84479 /usr/libexec/bet   0.0\n84488 /usr/libexec/swc   0.0\n87216 /System/Library/   0.0\n88349 /System/Library/   0.0\n88350 /System/Library/   0.0\n88392 /usr/libexec/sir   0.0\n88393 /System/Library/   0.0\n89164 /usr/libexec/key   0.0\n90874 /System/Library/   0.0\n90875 /usr/libexec/tri   0.0\n90876 /usr/libexec/Ass   0.0\n90877 /System/Library/   0.0\n90878 /System/Library/   0.0\n90879 /System/Library/   0.0\n90880 /System/Library/   0.0\n90881 /System/Library/   0.0\n90882 /usr/libexec/tri   0.0\n92125 /System/Library/   0.0\n93398 /usr/libexec/fra   0.0\n93681 /System/Library/   0.0\n95635 /usr/libexec/blu   0.0\n97323 /System/Library/   0.0\n97507 /System/Library/   0.0\n97858 /System/Library/   0.0\n97862 /System/Library/   0.0\n97893 /System/Library/   0.0\n97897 /System/Library/   0.0\n97899 /System/Library/   0.0\n98080 /System/Library/   0.0\n98082 /System/Library/   0.0\n98083 /System/Library/   0.0\n98084 /System/Library/   0.0\n98085 /System/Library/   0.0\n99473 /System/Library/   0.0\n74304 /usr/bin/login     0.0\n74305 -/bin/zsh          0.0\n 6858 /bin/zsh           0.0\n30759 /bin/zsh           0.0\n 7455 /bin/zsh           0.0\n27337 sleep              0.1\n74725 /usr/bin/login     0.0\n74726 -/bin/zsh          0.0\n75536 -/bin/zsh          0.0\n75539 ssh                0.0\n11471 /usr/bin/login     0.0\n11472 -/bin/zsh          0.0\n19718 -/bin/zsh          0.0\n19721 /Users/raf/.loca   1.4\n19824 /Applications/Ch   0.0\n19825 /Applications/Ch   0.0\n19843 /Applications/Ch   0.0\n20686 /Users/raf/.code   0.0\n27338 sleep              0.1",
+  "background_gpu_work": "Desktop applications left open; per-process GPU usage not measured.",
+  "swap_before": "vm.swapusage: total = 7168.00M  used = 6645.44M  free = 522.56M  (encrypted)",
+  "vm_before": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                              500778.\nPages active:                            203255.\nPages inactive:                          441937.\nPages speculative:                        41566.\nPages throttled:                              0.\nPages wired down:                        179041.\nPages purgeable:                           1277.\n\"Translation faults\":                3177781371.\nPages copy-on-write:                  193209232.\nPages zero filled:                   1107963595.\nPages reactivated:                     69172391.\nPages purged:                          11544589.\nFile-backed pages:                       464518.\nAnonymous pages:                         222240.\nPages stored in compressor:             1420701.\nPages occupied by compressor:            163757.\nDecompressions:                        37972710.\nCompressions:                          42035466.\nPageins:                               19755842.\nPageouts:                                206018.\nSwapins:                                   5586.\nSwapouts:                                435300.",
+  "protocol": [
+    {
+      "since_launch_s": 34.645117082982324,
+      "line": "INFO engine=0.0.1-mlx backend=mlx mlx=0.32.3 context=131072 floats=float16 drafts=7 lookup=0 guess_rows=1 expert_memory_gb=6.9 wired=0 keep_awake=600"
+    },
+    {
+      "since_launch_s": 34.645230833033565,
+      "line": "READY 131072 stop"
+    },
+    {
+      "since_launch_s": 37.078387874993496,
+      "line": "RESUME 0"
+    },
+    {
+      "since_launch_s": 39.63167395803612,
+      "line": "PP 38 38 2554 14.9"
+    },
+    {
+      "since_launch_s": 39.63168950000545,
+      "line": "T 82428"
+    },
+    {
+      "since_launch_s": 40.03082958300365,
+      "line": "T 4779"
+    },
+    {
+      "since_launch_s": 40.030838417005725,
+      "line": "T 5954"
+    },
+    {
+      "since_launch_s": 40.39735300000757,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 40.712023208034225,
+      "line": "T 13540"
+    },
+    {
+      "since_launch_s": 40.71203079202678,
+      "line": "T 321"
+    },
+    {
+      "since_launch_s": 40.71203183301259,
+      "line": "T 21966"
+    },
+    {
+      "since_launch_s": 40.71203275001608,
+      "line": "T 310"
+    },
+    {
+      "since_launch_s": 40.712037625024095,
+      "line": "T 4191"
+    },
+    {
+      "since_launch_s": 40.93466775002889,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 40.93467554199742,
+      "line": "T 1788"
+    },
+    {
+      "since_launch_s": 40.93467641703319,
+      "line": "T 7087"
+    },
+    {
+      "since_launch_s": 41.25090420799097,
+      "line": "T 314"
+    },
+    {
+      "since_launch_s": 41.25091766699916,
+      "line": "T 21360"
+    },
+    {
+      "since_launch_s": 41.44256699999096,
+      "line": "T 13"
+    },
+    {
+      "since_launch_s": 41.442576625035144,
+      "line": "T 733"
+    },
+    {
+      "since_launch_s": 41.75228979199892,
+      "line": "T 8343"
+    },
+    {
+      "since_launch_s": 41.75229787500575,
+      "line": "T 17943"
+    },
+    {
+      "since_launch_s": 41.93552495801123,
+      "line": "T 11"
+    },
+    {
+      "since_launch_s": 41.935539625003,
+      "line": "T 795"
+    },
+    {
+      "since_launch_s": 42.160692457982805,
+      "line": "T 1902"
+    },
+    {
+      "since_launch_s": 42.33740449999459,
+      "line": "T 381"
+    },
+    {
+      "since_launch_s": 42.47722037503263,
+      "line": "T 21103"
+    },
+    {
+      "since_launch_s": 42.47722891700687,
+      "line": "T 1881"
+    },
+    {
+      "since_launch_s": 42.47722983302083,
+      "line": "T 8387"
+    },
+    {
+      "since_launch_s": 42.67694858298637,
+      "line": "T 4779"
+    },
+    {
+      "since_launch_s": 42.876867791987024,
+      "line": "T 13558"
+    },
+    {
+      "since_launch_s": 43.0341110000154,
+      "line": "T 11"
+    },
+    {
+      "since_launch_s": 43.034118707990274,
+      "line": "T 864"
+    },
+    {
+      "since_launch_s": 43.034123875026125,
+      "line": "T 66828"
+    },
+    {
+      "since_launch_s": 43.034124750003684,
+      "line": "T 1441"
+    },
+    {
+      "since_launch_s": 43.2415778330178,
+      "line": "T 8427"
+    },
+    {
+      "since_launch_s": 43.24158604198601,
+      "line": "T 13"
+    },
+    {
+      "since_launch_s": 43.241587041993625,
+      "line": "T 1848"
+    },
+    {
+      "since_launch_s": 43.24158754199743,
+      "line": "T 7905"
+    },
+    {
+      "since_launch_s": 43.45549070800189,
+      "line": "T 35919"
+    },
+    {
+      "since_launch_s": 43.455501958029345,
+      "line": "T 11"
+    },
+    {
+      "since_launch_s": 43.455503042030614,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 43.59439866698813,
+      "line": "T 3992"
+    },
+    {
+      "since_launch_s": 43.59440737502882,
+      "line": "T 1558"
+    },
+    {
+      "since_launch_s": 43.5944080830086,
+      "line": "T 725"
+    },
+    {
+      "since_launch_s": 43.787649791978765,
+      "line": "T 13914"
+    },
+    {
+      "since_launch_s": 43.962543957983144,
+      "line": "T 321"
+    },
+    {
+      "since_launch_s": 43.96255087503232,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 44.11706183303613,
+      "line": "T 795"
+    },
+    {
+      "since_launch_s": 44.29670491698198,
+      "line": "T 424"
+    },
+    {
+      "since_launch_s": 44.29671299998881,
+      "line": "T 11036"
+    },
+    {
+      "since_launch_s": 44.2967139169923,
+      "line": "T 3756"
+    },
+    {
+      "since_launch_s": 44.435230000002775,
+      "line": "T 303"
+    },
+    {
+      "since_launch_s": 44.435238583013415,
+      "line": "T 799"
+    },
+    {
+      "since_launch_s": 44.6054056250141,
+      "line": "T 1925"
+    },
+    {
+      "since_launch_s": 44.60541324998485,
+      "line": "T 13"
+    },
+    {
+      "since_launch_s": 44.60541399999056,
+      "line": "T 1061"
+    },
+    {
+      "since_launch_s": 44.60541458299849,
+      "line": "T 3254"
+    },
+    {
+      "since_launch_s": 44.760393167031,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 44.760401292005554,
+      "line": "T 21966"
+    },
+    {
+      "since_launch_s": 44.90698941698065,
+      "line": "T 628"
+    },
+    {
+      "since_launch_s": 44.90699541702634,
+      "line": "T 2528"
+    },
+    {
+      "since_launch_s": 44.90699616703205,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 44.906996667035855,
+      "line": "T 1558"
+    },
+    {
+      "since_launch_s": 45.05973504198482,
+      "line": "T 21146"
+    },
+    {
+      "since_launch_s": 45.25709258299321,
+      "line": "T 1973"
+    },
+    {
+      "since_launch_s": 45.257100166985765,
+      "line": "T 8318"
+    },
+    {
+      "since_launch_s": 45.45499508298235,
+      "line": "T 364"
+    },
+    {
+      "since_launch_s": 45.45500183303375,
+      "line": "T 29612"
+    },
+    {
+      "since_launch_s": 45.643567082996015,
+      "line": "T 13"
+    },
+    {
+      "since_launch_s": 45.64357870799722,
+      "line": "T 1049"
+    },
+    {
+      "since_launch_s": 45.79369079199387,
+      "line": "T 1048"
+    },
+    {
+      "since_launch_s": 45.79369925003266,
+      "line": "T 14908"
+    },
+    {
+      "since_launch_s": 45.92726316698827,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 45.92727066698717,
+      "line": "T 1785"
+    },
+    {
+      "since_launch_s": 46.07181450002827,
+      "line": "T 3579"
+    },
+    {
+      "since_launch_s": 46.29058462503599,
+      "line": "T 7875"
+    },
+    {
+      "since_launch_s": 46.29059600003529,
+      "line": "T 3983"
+    },
+    {
+      "since_launch_s": 46.42817612498766,
+      "line": "T 1521"
+    },
+    {
+      "since_launch_s": 46.60309341701213,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 46.60310287500033,
+      "line": "T 4307"
+    },
+    {
+      "since_launch_s": 46.75986566703068,
+      "line": "T 4779"
+    },
+    {
+      "since_launch_s": 46.759874999988824,
+      "line": "T 369"
+    },
+    {
+      "since_launch_s": 46.75987641699612,
+      "line": "T 2420"
+    },
+    {
+      "since_launch_s": 46.75987708300818,
+      "line": "T 310"
+    },
+    {
+      "since_launch_s": 46.960757791996,
+      "line": "T 2107"
+    },
+    {
+      "since_launch_s": 47.18885366700124,
+      "line": "T 35378"
+    },
+    {
+      "since_launch_s": 47.355154416989535,
+      "line": "T 13"
+    },
+    {
+      "since_launch_s": 47.35516533302143,
+      "line": "T 68360"
+    },
+    {
+      "since_launch_s": 47.57797612500144,
+      "line": "T 11"
+    },
+    {
+      "since_launch_s": 47.57798408297822,
+      "line": "T 424"
+    },
+    {
+      "since_launch_s": 47.78436704201158,
+      "line": "T 27245"
+    },
+    {
+      "since_launch_s": 47.784374042006675,
+      "line": "T 10617"
+    },
+    {
+      "since_launch_s": 48.10571383300703,
+      "line": "T 33059"
+    },
+    {
+      "since_launch_s": 48.356003499997314,
+      "line": "T 14134"
+    },
+    {
+      "since_launch_s": 48.52495391701814,
+      "line": "T 11"
+    },
+    {
+      "since_launch_s": 48.52496275003068,
+      "line": "T 3154"
+    },
+    {
+      "since_launch_s": 48.524963875010144,
+      "line": "T 2136"
+    },
+    {
+      "since_launch_s": 48.78879804199096,
+      "line": "T 14791"
+    },
+    {
+      "since_launch_s": 48.97315095801605,
+      "line": "T 8806"
+    },
+    {
+      "since_launch_s": 49.130443583009765,
+      "line": "T 10281"
+    },
+    {
+      "since_launch_s": 49.13044949999312,
+      "line": "T 321"
+    },
+    {
+      "since_launch_s": 49.130450375028886,
+      "line": "T 777"
+    },
+    {
+      "since_launch_s": 49.13045091700042,
+      "line": "T 10727"
+    },
+    {
+      "since_launch_s": 49.388806457980536,
+      "line": "T 539"
+    },
+    {
+      "since_launch_s": 49.62278899998637,
+      "line": "T 9976"
+    },
+    {
+      "since_launch_s": 49.833048667002004,
+      "line": "T 4156"
+    },
+    {
+      "since_launch_s": 49.833056000003126,
+      "line": "T 3160"
+    },
+    {
+      "since_launch_s": 50.23084995802492,
+      "line": "T 310"
+    },
+    {
+      "since_launch_s": 50.444044542033225,
+      "line": "T 279"
+    },
+    {
+      "since_launch_s": 50.44405441702111,
+      "line": "T 8427"
+    },
+    {
+      "since_launch_s": 50.65601475001313,
+      "line": "T 7896"
+    },
+    {
+      "since_launch_s": 50.89795079198666,
+      "line": "T 13"
+    },
+    {
+      "since_launch_s": 50.89795975002926,
+      "line": "T 248046"
+    },
+    {
+      "since_launch_s": 50.89797250000993,
+      "line": "DONE 110 38 2553.5 11266.3 stop 55 164 0 0 0 0 0 0.0 38 0"
+    }
+  ],
+  "status": "ok",
+  "tokenizer_ids_verified_against_gguf": true,
+  "prompt": "Explain how unified memory helps an Apple Silicon Mac run a language model. Use about 100 words of plain English.",
+  "rendered_prompt": "<|im_start|>user\nExplain how unified memory helps an Apple Silicon Mac run a language model. Use about 100 words of plain English.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "prompt_ids": [
+    248045,
+    846,
+    198,
+    814,
+    20139,
+    1204,
+    41275,
+    4779,
+    8346,
+    449,
+    7905,
+    35919,
+    7166,
+    1542,
+    264,
+    3992,
+    1558,
+    13,
+    5272,
+    883,
+    220,
+    16,
+    15,
+    15,
+    4105,
+    314,
+    13983,
+    6163,
+    13,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "prompt_tokens": 38,
+  "argv": [
+    "/Users/raf/ai/strata-mlx/strata-mlx",
+    "--serve",
+    "--native",
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+    "--spec",
+    "4",
+    "--mtp",
+    "/Users/raf/.cache/strata-mlx/mtp"
+  ],
+  "launch_to_ready_s": 34.645230833033565,
+  "file_cache_gb_before_request": {
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf": {
+      "before_drop": 0.788135936,
+      "after_drop": 0.0
+    },
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf": {
+      "before_drop": 0.05390336,
+      "after_drop": 0.0
+    }
+  },
+  "generated_tokens": 110,
+  "generated_ids": [
+    82428,
+    4779,
+    5954,
+    279,
+    13540,
+    321,
+    21966,
+    310,
+    4191,
+    279,
+    1788,
+    7087,
+    314,
+    21360,
+    13,
+    733,
+    8343,
+    17943,
+    11,
+    795,
+    1902,
+    381,
+    21103,
+    1881,
+    8387,
+    4779,
+    13558,
+    11,
+    864,
+    66828,
+    1441,
+    8427,
+    13,
+    1848,
+    7905,
+    35919,
+    11,
+    279,
+    3992,
+    1558,
+    725,
+    13914,
+    321,
+    279,
+    795,
+    424,
+    11036,
+    3756,
+    303,
+    799,
+    1925,
+    13,
+    1061,
+    3254,
+    279,
+    21966,
+    628,
+    2528,
+    279,
+    1558,
+    21146,
+    1973,
+    8318,
+    364,
+    29612,
+    13,
+    1049,
+    1048,
+    14908,
+    279,
+    1785,
+    3579,
+    7875,
+    3983,
+    1521,
+    279,
+    4307,
+    4779,
+    369,
+    2420,
+    310,
+    2107,
+    35378,
+    13,
+    68360,
+    11,
+    424,
+    27245,
+    10617,
+    33059,
+    14134,
+    11,
+    3154,
+    2136,
+    14791,
+    8806,
+    10281,
+    321,
+    777,
+    10727,
+    539,
+    9976,
+    4156,
+    3160,
+    310,
+    279,
+    8427,
+    7896,
+    13,
+    248046
+  ],
+  "response": "Unified memory allows the CPU and GPU to share the same pool of RAM. In traditional computers, data must be copied between separate memory banks, which slows down processing. On Apple Silicon, the language model\u2019s weights and the data it processes live in one place. This means the GPU can access the model instantly without waiting for transfers. It also lets the system handle larger models because the entire memory is available to both processors. Essentially, it removes bottlenecks, making local AI tasks faster and more efficient by keeping everything close to the processing units.<|im_end|>",
+  "finish_reason": "stop",
+  "reused_tokens": 0,
+  "accepted_draft_tokens": 55,
+  "proposed_draft_tokens": 164,
+  "request_wall_s": 13.820138750015758,
+  "time_to_first_token_s": 2.55385575001128,
+  "server_prompt_s": 2.5535,
+  "server_decode_s": 11.2663,
+  "prompt_tokens_per_s": 14.881535147836303,
+  "decode_tokens_per_s": 9.763631360783931,
+  "streamed_tokens_after_first_per_s": 9.674896623376283,
+  "end_to_end_tokens_per_s": 7.95939910515548,
+  "file_cache_gb_after_request": {
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf": 0.0,
+    "/Users/raf/.cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF/snapshots/ed59f92082b1e93c0e96d60a8b11aab089b52f09/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf": 0.116047872
+  },
+  "child_peak_rss_bytes": 10849386496,
+  "swap_after": "vm.swapusage: total = 9216.00M  used = 8005.06M  free = 1210.94M  (encrypted)",
+  "vm_after": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                              892640.\nPages active:                            160967.\nPages inactive:                          123653.\nPages speculative:                        44926.\nPages throttled:                              0.\nPages wired down:                        184196.\nPages purgeable:                            203.\n\"Translation faults\":                3180915580.\nPages copy-on-write:                  193256292.\nPages zero filled:                   1110060608.\nPages reactivated:                     69401390.\nPages purged:                          11568367.\nFile-backed pages:                       206783.\nAnonymous pages:                         122763.\nPages stored in compressor:             1528359.\nPages occupied by compressor:            123882.\nDecompressions:                        39410881.\nCompressions:                          43669188.\nPageins:                               20220053.\nPageouts:                                206076.\nSwapins:                                   6685.\nSwapouts:                                522828."
+}

@@ -997,3 +997,18 @@ macOS 26.3.1 and measures one short answer under this desktop's memory pressure,
 the benefit of any setting. Reproduction, text, timestamped protocol and caveats are in
 `bench/experiments/e49_m4_pro_request.py`, `bench/results/e49_m4_pro_request.json`, and
 `docs/wiki/experiments/e49-m4-pro-request.md`.
+
+## A draft-enabled request on the 24 GB M4 Pro (2026-10-17, e50)
+
+Downloaded and verified the 31 MTP tensors (5.214 GB) and ran e49's same request through the real launcher
+with `--mtp` and `--spec 4`. Startup 34.65 s; first token 2.554 s; 110 output tokens in 11.266 s server decode
+time (9.76 tok/s), 13.820 s for the whole request. The head proposed 164 tokens and 55 were accepted (33.5%).
+Every output ID matches e49. The expert cache was 6.9 GB, against e49's no-head 8.5 GB. Both GGUF shards were
+evicted immediately before the request; the preloaded expert cache remained.
+
+Swap already in use at the start: 6,645.44 MiB, rising to 8,005.06 MiB. This separate launch's lower observed
+rate than e49 does not isolate a draft-head effect: memory state, profile and expert budget differ. It is a
+working-path check and one request's timing; a speed claim would need the shared-weight, shuffled-pass
+comparison with a baseline control. Raw results and reproducible entry point:
+`bench/results/e50_m4_pro_draft_request.json`, `bench/experiments/e50_m4_pro_draft_request.py`;
+full conditions in `docs/wiki/experiments/e50-m4-pro-draft-request.md`.

@@ -28,6 +28,11 @@ more tokens a pass and costs more than a single token.
 
 ## What we know
 
+- The actual launcher with the draft head works on a 24 GiB M4 Pro, macOS 26.3.1: one short Q2_0 greedy
+  request produces 110 tokens at 9.76 tok/s, 55 of 164 guesses accepted. The output IDs match the separate
+  no-head smoke test. Its lower observed rate than that test is not an isolated effect of drafting: system
+  state, expert budget and profile differ between launches [e50].
+
 - Three guesses then more while sure, against three always, replayed: 6% more tokens a second; measured: 2% on
   prose, 5% on code, 6% on reasoning, 10% rewriting a file [e13].
 - With the head, Q2_0 writes 74-100 tok/s against 41-45 a token at a time (M4 Max, 256 tokens, greedy; a slow

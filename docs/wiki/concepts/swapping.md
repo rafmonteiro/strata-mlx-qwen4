@@ -26,6 +26,10 @@ Nothing in the engine sees it; `--check` and the [[memory-rule]] are meant to ke
 
 ## What we know
 
+- The subsequent draft-enabled Q2_0 smoke test on the 24 GiB M4 Pro started with 6,645.44 MiB of swap in
+  use and ended with 8,005.06 MiB (+1.33 GiB). Its 9.76 tok/s short answer is measured under an already
+  pressured desktop, not a quiet machine. Occupancy cannot identify which process was paged out [e50].
+
 - A real 24 GiB M4 Pro, macOS 26.3.1, Q2_0 without a draft head and desktop apps open: system swap usage
   rose from 155.62 MiB to 6,653.44 MiB across startup and one short request (11.6 tok/s). This is occupancy,
   not swap-out traffic or attribution to the engine; a successful short answer does not imply no pressure [e49].

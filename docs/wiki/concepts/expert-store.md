@@ -27,6 +27,10 @@ most (`strata_mlx/paged.py:preload`), by the engine's profile and then the machi
 
 ## What we know
 
+- A draft-enabled launcher on the same 24 GiB M4 Pro gives the expert cache 6.9 GB (5,003 preloaded experts),
+  compared with 8.5 GB in the no-head smoke test. It completes the same 110-token output at 9.76 tok/s.
+  Separate launches with different memory state and profiles do not isolate a draft-head speed effect [e50].
+
 - On a real 24 GiB M4 Pro, Q2_0 without the draft head gives the store an 8.5 GB budget and preloads 6,158
   experts. With both files evicted after warm-up, a short request generates 110 tokens at 11.6 tok/s;
   background applications stayed open and system swap grew 6.35 GiB. This is one request, not a steady-state

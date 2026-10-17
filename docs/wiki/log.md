@@ -2,6 +2,10 @@
 
 > 中文摘要:知识库的变更记录,最新的在前。每行写日期、jj change ID、改了哪些页、依据什么。
 
+- 2026-10-17 · [knlpplyo] · e50: draft-enabled request on the actual 24 GiB M4 Pro: same 110 output IDs,
+  9.76 tok/s, 2.55 s first token, 55/164 guesses accepted, 6.9 GB expert cache. draft-window,
+  guess-acceptance, expert-store, swapping. Separate launches do not isolate a speed effect; e49's harness
+  extended with an optional draft head and acceptance counters, keeping its original no-head defaults.
 - 2026-10-17 · [xwzwqzlo] · e49: actual 24 GiB M4 Pro, macOS 26.3.1, Q2_0 without draft head: 38.7 s startup,
   2.10 s first token, 110 tokens at 11.6 tok/s; system swap use grew 6.35 GiB. gpu-generation, expert-store,
   memory-rule, swapping. One cold-file-cache request with the desktop left open.

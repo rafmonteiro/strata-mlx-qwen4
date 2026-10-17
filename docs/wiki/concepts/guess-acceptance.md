@@ -24,6 +24,10 @@ Counted by `strata_mlx/drafting.py:Policy` as the run goes, by how sure the head
 
 ## What we know
 
+- On a real 24 GiB M4 Pro, Q2_0 with the default adaptive draft policy, one 110-token plain-English answer
+  about unified memory accepts 55 of 164 proposed tokens (33.5%). This short answer is not the same workload
+  as the M4 Max prose benchmarks; it does not contradict their higher acceptance [e50].
+
 - Q2_0, M4 Max, 256 tokens, greedy, guesses as sure as the head is: prose 63-69% kept, code 59-69%, reasoning
   78-89%, rewriting a file 77-89% [e44].
 - The head's sureness of a run of guesses predicts whether they are kept, well for answers that repeat or reason
