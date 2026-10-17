@@ -1012,3 +1012,17 @@ working-path check and one request's timing; a speed claim would need the shared
 comparison with a baseline control. Raw results and reproducible entry point:
 `bench/results/e50_m4_pro_draft_request.json`, `bench/experiments/e50_m4_pro_draft_request.py`;
 full conditions in `docs/wiki/experiments/e50-m4-pro-draft-request.md`.
+
+## A longer coding request on the 24 GB M4 Pro (2026-10-17, e51)
+
+An 871-token build-dependency-planner task through the draft-enabled launcher: 17.25 s first token, 3,090
+output tokens in 234.25 s server decode (13.19 tok/s), 251.50 s total request, startup separately 35.36 s.
+The head proposed 2,633 tokens and 2,212 were accepted (84.0%). Both GGUF shards evicted before the prompt;
+6.9 GB preloaded expert cache retained, desktop apps left open, system swap already 7.76 GiB at the start.
+
+The unedited 365-line implementation passes 116 of 119 independent tests, including 80 randomized DAGs,
+input validation, timing/critical-path cases and a 2,000-node chain. Three cycle-witness tests fail: the tuple
+repeats the start at its beginning rather than closing the directed cycle. Static inspection also finds
+repeated whole-graph searches for successors. High draft acceptance does not establish task correctness.
+Prompt and verifier are in `bench/tasks/e51_build_graph*`; generated code, timings and test failures stay in
+`bench/results/e51*`. Full setup and limits: `docs/wiki/experiments/e51-m4-pro-coding.md`.

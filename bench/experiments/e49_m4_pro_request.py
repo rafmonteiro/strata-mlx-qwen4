@@ -23,10 +23,13 @@ def command(*args):
     return subprocess.check_output(args, text=True).strip()
 
 
-def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=False):
+def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=False,
+         default_prompt_file=None, default_tokens=128):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
-    parser.add_argument("--tokens", type=int, default=128)
+    parser.add_argument("--tokens", type=int, default=default_tokens)
+    parser.add_argument("--prompt-file", default=default_prompt_file)
+    parser.add_argument("--request-timeout", type=float, default=1800)
     parser.add_argument("--mtp", required=require_mtp, help="downloaded draft-head folder; enables speculation")
     parser.add_argument("--output", default=default_output)
     args = parser.parse_args()
@@ -61,7 +64,8 @@ def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=Fal
     vocabulary = gguf.meta["tokenizer.ggml.tokens"]
     assert all(vocabulary[i] == token for token, i in tokenizer.get_vocab().items()), "tokenizer IDs differ"
     result["tokenizer_ids_verified_against_gguf"] = True
-    prompt = "Explain how unified memory helps an Apple Silicon Mac run a language model. Use about 100 words of plain English."
+    prompt = (Path(args.prompt_file).read_text() if args.prompt_file else
+              "Explain how unified memory helps an Apple Silicon Mac run a language model. Use about 100 words of plain English.")
     rendered = tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
     ids = tokenizer.encode(rendered, add_special_tokens=False)
@@ -114,7 +118,7 @@ def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=Fal
             result["status"] = "generating"
             save()
             generated, times = [], []
-            deadline = sent + 600
+            deadline = sent + args.request_timeout
             while True:
                 at, line = next_line(max(0.1, deadline - time.perf_counter()))
                 if line.startswith("T "):
@@ -122,6 +126,11 @@ def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=Fal
                     times.append(at)
                     if len(times) == 1:
                         print(f"first token in {at - sent:.3f}s", flush=True)
+                    elif len(times) % 256 == 0:
+                        print(f"{len(times)} output tokens in {at - sent:.1f}s", flush=True)
+                        result.update(partial_generated_tokens=len(generated),
+                                      partial_response=tokenizer.decode(generated, skip_special_tokens=False))
+                        save()
                 else:
                     print(line, flush=True)
                 if line.startswith("ERR"):
@@ -162,6 +171,7 @@ def main(default_output="bench/results/e49_m4_pro_request.json", require_mtp=Fal
         save()
     print(result["response"], flush=True)
     print(json.dumps({k: v for k, v in result.items() if k.endswith("_s") or k.endswith("per_s")}, indent=2))
+    return result
 
 
 if __name__ == "__main__":

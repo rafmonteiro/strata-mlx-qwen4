@@ -24,6 +24,11 @@ Counted by `strata_mlx/drafting.py:Policy` as the run goes, by how sure the head
 
 ## What we know
 
+- A longer build-planner coding request on the 24 GiB M4 Pro, Q2_0 and default adaptive draft policy, accepts
+  2,212 of 2,633 proposed tokens (84.0%) over 3,090 output tokens. The unedited module passes 116/119
+  independent checks but has broken cycle witnesses: draft acceptance measures agreement with the trunk,
+  not whether generated code meets the task [e51].
+
 - On a real 24 GiB M4 Pro, Q2_0 with the default adaptive draft policy, one 110-token plain-English answer
   about unified memory accepts 55 of 164 proposed tokens (33.5%). This short answer is not the same workload
   as the M4 Max prose benchmarks; it does not contradict their higher acceptance [e50].

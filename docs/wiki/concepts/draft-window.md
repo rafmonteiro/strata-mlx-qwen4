@@ -28,6 +28,11 @@ more tokens a pass and costs more than a single token.
 
 ## What we know
 
+- The draft-enabled launcher on the 24 GiB M4 Pro completes an 871-token coding prompt and a 3,090-token
+  answer at 13.19 tok/s, with 17.25 s first-token latency and 84.0% draft acceptance. The code fails three
+  independent cycle-witness tests despite high acceptance; one longer request establishes neither general
+  coding correctness nor sustained performance across workloads [e51].
+
 - The actual launcher with the draft head works on a 24 GiB M4 Pro, macOS 26.3.1: one short Q2_0 greedy
   request produces 110 tokens at 9.76 tok/s, 55 of 164 guesses accepted. The output IDs match the separate
   no-head smoke test. Its lower observed rate than that test is not an isolated effect of drafting: system

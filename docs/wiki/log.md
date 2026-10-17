@@ -2,6 +2,10 @@
 
 > 中文摘要:知识库的变更记录,最新的在前。每行写日期、jj change ID、改了哪些页、依据什么。
 
+- 2026-10-17 · [rtvzulmy] · e51: harder coding task on the actual 24 GiB M4 Pro with drafts: 871 input tokens,
+  3,090 output, 13.19 tok/s, 17.25 s first token, 84.0% acceptance; unedited code passes 116/119 checks,
+  failing cycle witnesses. guess-acceptance, draft-window, measurement-noise. Prompt, verifier, output and
+  failures retained; shared harness extended for prompt files, larger budgets and generation progress.
 - 2026-10-17 · [knlpplyo] · e50: draft-enabled request on the actual 24 GiB M4 Pro: same 110 output IDs,
   9.76 tok/s, 2.55 s first token, 55/164 guesses accepted, 6.9 GB expert cache. draft-window,
   guess-acceptance, expert-store, swapping. Separate launches do not isolate a speed effect; e49's harness

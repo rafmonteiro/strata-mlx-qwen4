@@ -1,0 +1,87 @@
+........................................................................ [ 60%]
+..........................................FF.F.                          [100%]
+=================================== FAILURES ===================================
+_______________ test_real_oriented_cycle_not_blocked_descendants _______________
+
+    def test_real_oriented_cycle_not_blocked_descendants():
+>       assert_cycle({"a": task(1, ["c"]), "b": task(1, ["a"]), "c": task(1, ["b"]),
+                      "d": task(1, ["c"]), "e": task(1)})
+
+bench/tasks/e51_build_graph_tests.py:127:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tasks = {'a': {'duration': 1, 'deps': ['c']}, 'b': {'duration': 1, 'deps': ['a']}, 'c': {'duration': 1, 'deps': ['b']}, 'd': {'duration': 1, 'deps': ['c']}, ...}
+
+    def assert_cycle(tasks):
+        with pytest.raises(CycleError) as caught:
+            analyze_build(tasks)
+        witness = caught.value.cycle
+        assert isinstance(caught.value, ValueError)
+>       assert isinstance(witness, tuple) and len(witness) >= 2 and witness[0] == witness[-1]
+E       AssertionError: assert (True and 4 >= 2 and 'a' == 'b'
+E        +  where True = isinstance(('a', 'a', 'c', 'b'), tuple)
+E        +  and   4 = len(('a', 'a', 'c', 'b'))
+E
+E         - b
+E         + a)
+
+bench/tasks/e51_build_graph_tests.py:116: AssertionError
+_____________________ test_cycle_witness_is_deterministic ______________________
+
+    def test_cycle_witness_is_deterministic():
+        data = {"a": task(1, ["b", "c"]), "b": task(1, ["a"]), "c": task(1, ["a"]), "d": task(1, ["b"])}
+>       expected = assert_cycle(data)
+                   ^^^^^^^^^^^^^^^^^^
+
+bench/tasks/e51_build_graph_tests.py:133:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tasks = {'a': {'duration': 1, 'deps': ['b', 'c']}, 'b': {'duration': 1, 'deps': ['a']}, 'c': {'duration': 1, 'deps': ['a']}, 'd': {'duration': 1, 'deps': ['b']}}
+
+    def assert_cycle(tasks):
+        with pytest.raises(CycleError) as caught:
+            analyze_build(tasks)
+        witness = caught.value.cycle
+        assert isinstance(caught.value, ValueError)
+>       assert isinstance(witness, tuple) and len(witness) >= 2 and witness[0] == witness[-1]
+E       AssertionError: assert (True and 3 >= 2 and 'a' == 'b'
+E        +  where True = isinstance(('a', 'a', 'b'), tuple)
+E        +  and   3 = len(('a', 'a', 'b'))
+E
+E         - b
+E         + a)
+
+bench/tasks/e51_build_graph_tests.py:116: AssertionError
+______________________ test_deep_cycle_without_recursion _______________________
+
+    def test_deep_cycle_without_recursion():
+        names = [f"n{i:04d}" for i in range(1500)]
+>       witness = assert_cycle({n: task(1, [names[i - 1]]) for i, n in enumerate(names)})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+bench/tasks/e51_build_graph_tests.py:159:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+tasks = {'n0000': {'duration': 1, 'deps': ['n1499']}, 'n0001': {'duration': 1, 'deps': ['n0000']}, 'n0002': {'duration': 1, 'deps': ['n0001']}, 'n0003': {'duration': 1, 'deps': ['n0002']}, ...}
+
+    def assert_cycle(tasks):
+        with pytest.raises(CycleError) as caught:
+            analyze_build(tasks)
+        witness = caught.value.cycle
+        assert isinstance(caught.value, ValueError)
+>       assert isinstance(witness, tuple) and len(witness) >= 2 and witness[0] == witness[-1]
+E       AssertionError: assert (True and 1501 >= 2 and 'n0000' == 'n0001'
+E        +  where True = isinstance(('n0000', 'n0000', 'n1499', 'n1498', 'n1497', 'n1496', ...), tuple)
+E        +  and   1501 = len(('n0000', 'n0000', 'n1499', 'n1498', 'n1497', 'n1496', ...))
+E
+E         - n0001
+E         ?     ^
+E         + n0000
+E         ?     ^)
+
+bench/tasks/e51_build_graph_tests.py:116: AssertionError
+=========================== short test summary info ============================
+FAILED bench/tasks/e51_build_graph_tests.py::test_real_oriented_cycle_not_blocked_descendants
+FAILED bench/tasks/e51_build_graph_tests.py::test_cycle_witness_is_deterministic
+FAILED bench/tasks/e51_build_graph_tests.py::test_deep_cycle_without_recursion
+3 failed, 116 passed in 0.28s

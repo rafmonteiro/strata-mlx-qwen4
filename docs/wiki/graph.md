@@ -442,3 +442,4 @@ Colours by kind: component #dbeafe, concept #f3f4f6, constraint #fee2e2, hardwar
 | [e48: as a 48 GB machine, the memory held and wired](experiments/e48-wired-as-48gb.md) | simulated-machine, swapping, system-reserve, expert-store |
 | [e49: a real request on a 24 GB M4 Pro](experiments/e49-m4-pro-request.md) | gpu-generation, expert-store, memory-rule, swapping |
 | [e50: a draft-enabled request on a 24 GB M4 Pro](experiments/e50-m4-pro-draft-request.md) | draft-window, guess-acceptance, expert-store, swapping |
+| [e51: a longer coding task on the 24 GB M4 Pro](experiments/e51-m4-pro-coding.md) | guess-acceptance, draft-window, measurement-noise |

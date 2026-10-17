@@ -25,6 +25,10 @@ A comparison of settings: an engine for each sharing the weights, passes shuffle
 
 ## What we know
 
+- A 24 GiB M4 Pro coding request gives 13.19 tok/s and 84.0% draft acceptance over 3,090 output tokens, but
+  desktop applications and system memory pressure remain uncontrolled. This different prompt, answer,
+  profile and launch cannot isolate a speed effect against the short prose smoke test [e51].
+
 - Compared in turns by process, three versions could not be told apart: another program kept the GPU 18-76%
   busy. In one process, an engine for each setting sharing the weights and the passes shuffled, they could [e45].
 - Separate processes differ by about 1 ms a pass on an M5 Ultra, in two clusters [#9].
