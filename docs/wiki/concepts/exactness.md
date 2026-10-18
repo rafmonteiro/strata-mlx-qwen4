@@ -29,6 +29,8 @@ The tests compare new kernels with MLX's operations bit for bit (`tests/test_fus
   differently, and the answer can part at a near-tie: about once in 250 tokens, each time at a token the model
   found nearly as probable [e29].
 - Pull request 9's ten kernel changes keep the logits the same bits one and four tokens at a time [#9].
+- Qwen4-35B-A3B with its draft head: answers leave the plain engine's after a few dozen tokens (a dash, a
+  longer paragraph), as with Flash-Next in float16 [e54].
 
 ## Open questions
 

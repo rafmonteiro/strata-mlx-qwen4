@@ -2,6 +2,11 @@
 
 > 中文摘要:知识库的变更记录,最新的在前。每行写日期、jj change ID、改了哪些页、依据什么。
 
+- 2026-12-22 · [rxuvmkxp] · e54: Qwen4-35B-A3B (unsloth UD-IQ3_XXS) runs: loader splits the merged weights,
+  takes the trunk as block_count less nextn, reads the n-gram constants from the file, unpacks Q8_0
+  hyper-connections to float16, builds the draft head from blk.40; Q4_K expert kernel. 24 GiB M4 Pro: 16-22
+  tok/s plain, 22-37 with the head, against 12-16 for llama.cpp 1.2.0. model-files, hyper-connections,
+  guess-acceptance.
 - 2026-10-17 · [pxknlpwk] · e53: model-files (new), http-frontend: a loaded engine held deleted HF-cache
   shards, so loaded health did not prove restart availability. Added pinned, hashed regular-file downloads
   under ~/ai/models and persistent-first serving paths with legacy fallback; no engine or model changes.

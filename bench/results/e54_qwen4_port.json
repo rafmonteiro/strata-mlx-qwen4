@@ -1,0 +1,116 @@
+{
+ "shard": "/Users/raf/ai/models/qwen4-unsloth/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+ "load_s": 7.4,
+ "expert_budget_gb": 8.3,
+ "active_gb_after": 13.01,
+ "runs": [
+  {
+   "round": 0,
+   "engine": "plain",
+   "prompt_tokens": 42,
+   "first_token_s": 2.387,
+   "tokens": 200,
+   "tok_s": 15.8,
+   "text": "```python\ndef is_prime(n: int) -> bool:\n    \"\"\"\n    Check if a given number is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive\n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The number to check for primality.\n\n    Returns:\n        bool: True if the number is prime, False otherwise.\n\n    Raises:\n        TypeError: If the input is not an integer.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(17)\n        True\n        >>> is_prime(4)\n        False\n        >>> is_prime(1)\n        False\n        >>> is_prime(-7)\n        False\n    \"\"\"\n    if not isinstance(n, int):\n        raise TypeError(f\"Expected an integer, got {type(n).__name__}\")\n\n   "
+  },
+  {
+   "round": 0,
+   "engine": "plain",
+   "prompt_tokens": 43,
+   "first_token_s": 1.7,
+   "tokens": 162,
+   "tok_s": 20.51,
+   "text": "Um modelo *Mixture-of-Experts* (MoE) é uma arquitetura de rede neural que substitui uma única camada de processamento por múltiplos submodelos especializados, chamados \"experts\", combinados por um componente chamado *gating* (ou roteador). A cada entrada, o roteador seleciona dinamicamente apenas um subconjunto desses experts — geralmente os mais relevantes para aquela tarefa específica — e ativa somente eles, enquanto o restante permanece inativo. Essa abordagem permite que o modelo possua um número muito maior de parâmetros totais sem aumentar proporcionalmente o custo computacional por inferência, já que apenas uma fração da rede é ativada por vez, resultando em maior capacidade de representação com eficiência relativa em termos de recursos.<|im_end|>\n<|endoftext|>"
+  },
+  {
+   "round": 0,
+   "engine": "plain",
+   "prompt_tokens": 36,
+   "first_token_s": 1.173,
+   "tokens": 200,
+   "tok_s": 20.77,
+   "text": "1. **Mercury** – It has virtually no atmosphere, so temperatures swing from about 430°C during the day to −180°C at night.\n\n2. **Venus** – It rotates in the opposite direction to most planets, meaning the Sun rises in the west and sets in the east.\n\n3. **Earth** – It is the only known planet to support life and has liquid water covering about 71% of its surface.\n\n4. **Mars** – It hosts Olympus Mons, the tallest volcano in the solar system, standing roughly 21 km high.\n\n5. **Jupiter** – Its Great Red Spot is a storm larger than Earth that has been raging for at least 350 years.\n\n6. **Saturn** – Its average density is less than that of water, so it would float if placed in a sufficiently large ocean.\n\n7. **Uranus** – It is tilted on its"
+  },
+  {
+   "round": 0,
+   "engine": "head",
+   "prompt_tokens": 42,
+   "first_token_s": 2.151,
+   "tokens": 200,
+   "tok_s": 37.2,
+   "text": "```python\ndef is_prime(n: int) -> bool:\n    \"\"\"\n    Check if a given number is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive\n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The number to check for primality.\n\n    Returns:\n        bool: True if the number is prime, False otherwise.\n\n    Raises:\n        TypeError: If the input is not an integer.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(17)\n        True\n        >>> is_prime(4)\n        False\n        >>> is_prime(1)\n        False\n        >>> is_prime(-7)\n        False\n    \"\"\"\n    if not isinstance(n, int):\n        raise TypeError(f\"Expected an integer, got {type(n).__name__}\")\n\n   "
+  },
+  {
+   "round": 0,
+   "engine": "head",
+   "prompt_tokens": 43,
+   "first_token_s": 1.287,
+   "tokens": 200,
+   "tok_s": 21.58,
+   "text": "Um modelo *Mixture-of-Experts* (MoE) é uma arquitetura de rede neural que substitui uma única camada de processamento por múltiplos submodelos especializados, chamados \"experts\", combinados por um componente chamado *gating* (ou roteador). A cada entrada, o roteador seleciona dinamicamente apenas um subconjunto desses experts — geralmente os mais relevantes para aquela tarefa específica — em vez de ativar toda a rede, o que permite que o modelo possua um número muito maior de parâmetros totais sem proporcionalmente aumentar o custo computacional por inferência. Essa abordagem, amplamente utilizada em grandes modelos de linguagem como o Mixtral e o DeepSeek-V2, oferece uma forma eficiente de escalar a capacidade do modelo, já que cada expert pode se especializar em diferentes padrões ou domínios, e apenas os mais adequados são acionados a cada passo, resultando em um compromisso favorável entre tamanho"
+  },
+  {
+   "round": 0,
+   "engine": "head",
+   "prompt_tokens": 36,
+   "first_token_s": 1.43,
+   "tokens": 200,
+   "tok_s": 26.05,
+   "text": "1. **Mercury** — It has virtually no atmosphere, so temperatures swing from about 430°C during the day to −180°C at night.\n\n2. **Venus** — It rotates in the opposite direction to most planets, meaning the Sun rises in the west and sets in the east.\n\n3. **Earth** — It is the only known planet to harbor life and has liquid water covering about 71% of its surface.\n\n4. **Mars** — It hosts the tallest volcano in the solar system, Olympus Mons, which stands roughly 21 km (about 13 miles) high.\n\n5. **Jupiter** — Its Great Red Spot is a storm larger than Earth that has been raging for at least 350 years.\n\n6. **Saturn** — Its average density is less than that of water, so it would float if placed in a sufficiently large ocean.\n\n7. **Uran"
+  },
+  {
+   "round": 1,
+   "engine": "plain",
+   "prompt_tokens": 42,
+   "first_token_s": 1.621,
+   "tokens": 200,
+   "tok_s": 22.2,
+   "text": "```python\ndef is_prime(n: int) -> bool:\n    \"\"\"\n    Check if a given number is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive\n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The number to check for primality.\n\n    Returns:\n        bool: True if the number is prime, False otherwise.\n\n    Raises:\n        TypeError: If the input is not an integer.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(17)\n        True\n        >>> is_prime(4)\n        False\n        >>> is_prime(1)\n        False\n        >>> is_prime(-7)\n        False\n    \"\"\"\n    if not isinstance(n, int):\n        raise TypeError(f\"Expected an integer, got {type(n).__name__}\")\n\n   "
+  },
+  {
+   "round": 1,
+   "engine": "plain",
+   "prompt_tokens": 43,
+   "first_token_s": 1.597,
+   "tokens": 162,
+   "tok_s": 18.49,
+   "text": "Um modelo *Mixture-of-Experts* (MoE) é uma arquitetura de rede neural que substitui uma única camada de processamento por múltiplos submodelos especializados, chamados \"experts\", combinados por um componente chamado *gating* (ou roteador). A cada entrada, o roteador seleciona dinamicamente apenas um subconjunto desses experts — geralmente os mais relevantes para aquela tarefa específica — e ativa somente eles, enquanto o restante permanece inativo. Essa abordagem permite que o modelo possua um número muito maior de parâmetros totais sem aumentar proporcionalmente o custo computacional por inferência, já que apenas uma fração da rede é ativada por vez, resultando em maior capacidade de representação com eficiência relativa em termos de recursos.<|im_end|>\n<|endoftext|>"
+  },
+  {
+   "round": 1,
+   "engine": "plain",
+   "prompt_tokens": 36,
+   "first_token_s": 1.403,
+   "tokens": 200,
+   "tok_s": 20.01,
+   "text": "1. **Mercury** – It has virtually no atmosphere, so temperatures swing from about 430°C during the day to −180°C at night.\n\n2. **Venus** – It rotates in the opposite direction to most planets, meaning the Sun rises in the west and sets in the east.\n\n3. **Earth** – It is the only known planet to support life and has liquid water covering about 71% of its surface.\n\n4. **Mars** – It hosts Olympus Mons, the tallest volcano in the solar system, standing roughly 21 km high.\n\n5. **Jupiter** – Its Great Red Spot is a storm larger than Earth that has been raging for at least 350 years.\n\n6. **Saturn** – Its average density is less than that of water, so it would float if placed in a sufficiently large ocean.\n\n7. **Uranus** – It is tilted on its"
+  },
+  {
+   "round": 1,
+   "engine": "head",
+   "prompt_tokens": 42,
+   "first_token_s": 3.004,
+   "tokens": 200,
+   "tok_s": 30.61,
+   "text": "```python\ndef is_prime(n: int) -> bool:\n    \"\"\"\n    Check if a given number is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive\n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The number to check for primality.\n\n    Returns:\n        bool: True if the number is prime, False otherwise.\n\n    Raises:\n        TypeError: If the input is not an integer.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(17)\n        True\n        >>> is_prime(4)\n        False\n        >>> is_prime(1)\n        False\n        >>> is_prime(-7)\n        False\n    \"\"\"\n    if not isinstance(n, int):\n        raise TypeError(f\"Expected an integer, got {type(n).__name__}\")\n\n   "
+  },
+  {
+   "round": 1,
+   "engine": "head",
+   "prompt_tokens": 43,
+   "first_token_s": 1.552,
+   "tokens": 200,
+   "tok_s": 22.93,
+   "text": "Um modelo *Mixture-of-Experts* (MoE) é uma arquitetura de rede neural que substitui uma única camada de processamento por múltiplos submodelos especializados, chamados \"experts\", combinados por um componente chamado *gating* (ou roteador). A cada entrada, o roteador seleciona dinamicamente apenas um subconjunto desses experts — geralmente os mais relevantes para aquela tarefa específica — em vez de ativar toda a rede, o que permite que o modelo possua um número muito maior de parâmetros totais sem aumentar proporcionalmente o custo computacional por inferência. Essa abordagem, amplamente utilizada em grandes modelos de linguagem como o Mixtral e o GPT-4 (segundo relatos não confirmados), oferece uma forma eficiente de escalar a capacidade do modelo, já que cada expert pode se especializar em diferentes padrões ou domínios, e apenas os mais adequados são acionados em cada momento.<|im_end|>\n"
+  },
+  {
+   "round": 1,
+   "engine": "head",
+   "prompt_tokens": 36,
+   "first_token_s": 1.279,
+   "tokens": 200,
+   "tok_s": 23.46,
+   "text": "1. **Mercury** — It has virtually no atmosphere, so temperatures swing from about 430°C during the day to −180°C at night.\n\n2. **Venus** — It rotates in the opposite direction to most planets, meaning the Sun rises in the west and sets in the east.\n\n3. **Earth** — It is the only known planet to harbor life and has liquid water covering about 71% of its surface.\n\n4. **Mars** — It hosts the tallest volcano in the solar system, Olympus Mons, which stands roughly 21 km (about 13 miles) high.\n\n5. **Jupiter** — Its Great Red Spot is a storm so large that Earth could fit inside it, and it has been raging for at least 350 years.\n\n6. **Saturn** — Its ring system is made mostly of ice and rock particles, yet spans about 282,0"
+  }
+ ]
+}

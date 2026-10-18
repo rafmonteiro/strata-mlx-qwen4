@@ -33,6 +33,8 @@ float16: 1.27 GB in all, read every token.
 - The fused kernels give a token the same bits alone or in a window, so they agree with one token at a time
   better than MLX's operations do at seven and eight tokens [#9].
 - On the M4 Max the wide kernel for six to sixteen tokens made no difference [e45].
+- Qwen4's files hold the hyper-connections in Q8_0 (Q4_K in the last block); unpacked to float16 for the
+  fused kernels they take about 0.7 GB, and the answers are right [e54].
 
 ## Open questions
 

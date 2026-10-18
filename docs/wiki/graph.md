@@ -456,3 +456,4 @@ Colours by kind: component #dbeafe, concept #f3f4f6, constraint #fee2e2, hardwar
 | [e51: a longer coding task on the 24 GB M4 Pro](experiments/e51-m4-pro-coding.md) | guess-acceptance, draft-window, measurement-noise |
 | [e52: Hermes connected through Strata's HTTP frontend](experiments/e52-hermes-connection.md) | http-frontend, available-memory |
 | [e53: restore the model outside the Hugging Face cache](experiments/e53-persistent-model.md) | model-files, http-frontend |
+| [e54: Qwen4-35B-A3B through the same engine](experiments/e54-qwen4-port.md) | model-files, hyper-connections, expert-store, guess-acceptance, exactness |

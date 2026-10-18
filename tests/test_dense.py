@@ -183,3 +183,17 @@ def test_an_embedding_of_blocks_gives_the_rows_of_the_weights(kind, dtype):
     one = emb(mx.array([4]))
     assert one.shape == (1, t.shape[1])
     assert (np.array(one) == np.array(embedding(t, dtype, AS_BLOCKS)(mx.array([[4]])))[0]).all()
+
+
+from strata_mlx.load import float_linear  # noqa: E402
+
+
+@pytest.mark.parametrize("kind", ["Q8_0", "Q4_K"])
+def test_hyper_connection_weights_unpack_to_the_reference_floats(kind):
+    # Qwen4's files hold the hyper-connections in these types; the fused kernels read their weights as floats
+    t = random_tensor(kind)
+    rows = np.arange(t.shape[0])[::-2]
+    lin = float_linear(t, rows)
+    assert lin.weight.dtype == mx.float16
+    want = weights(t)[rows].astype(np.float16).astype(np.float32)
+    assert np.allclose(np.array(lin.weight.astype(mx.float32)), want, rtol=1e-3, atol=1e-4)

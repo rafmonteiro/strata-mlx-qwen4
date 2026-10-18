@@ -39,6 +39,8 @@ Counted by `strata_mlx/drafting.py:Policy` as the run goes, by how sure the head
   step by step, poorly for prose [e13].
 - Elsewhere: oMLX reports 97% on Python code with long context, and 68.8% on another model page; the figure is
   the content's, not a target.
+- Qwen4-35B-A3B with its own draft block, 24 GiB M4 Pro: code 30.6-37.2 tok/s against 15.8-22.2 without,
+  Portuguese prose 21.6-22.9 against 18.5-20.5 [e54].
 
 ## Open questions
 

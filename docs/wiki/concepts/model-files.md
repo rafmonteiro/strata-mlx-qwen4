@@ -30,6 +30,9 @@ The HTTP frontend depends on these paths at model load time (incoming relation f
   into the disposable hub blob store. Both shards are checked against the pinned revision's hashes [e53].
 - Removing the legacy cached path does not change model selection when the persistent copy exists; a
   regression test exercises persistent preference, legacy fallback and removal of the old path [e53].
+- Qwen4-35B-A3B's GGUF (unsloth UD-IQ3_XXS) loads: same `qwen4exp` architecture, 40 trunk blocks plus the
+  draft head as `blk.40` (`nextn`), three pairs of weights written as one, and hash constants of its own. The
+  loader reads all of these from the file [e54].
 
 ## Open questions
 

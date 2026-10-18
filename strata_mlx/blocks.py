@@ -35,7 +35,7 @@ from .gguf import KVALUES_IQ4NL
 # type -> (weights per block, bytes per block)
 BLOCK = {"IQ4_NL": (32, 18), "IQ4_XS": (256, 136), "IQ3_S": (256, 110), "IQ3_XXS": (256, 98),
          "IQ2_S": (256, 82), "IQ2_XS": (256, 74), "IQ2_XXS": (256, 66), "IQ1_M": (256, 56), "Q2_0": (64, 18),
-         "Q3_K": (256, 110)}
+         "Q3_K": (256, 110), "Q4_K": (256, 144)}
 
 _COMMON = """
 inline float half_at(const device uchar* b) {
@@ -171,6 +171,28 @@ _UNPACK = {
     for (uint i = 0; i < 32; ++i) {
         int v = int((uint(q[i]) >> shift) & 3) - (((uint(b[i]) >> r) & 1) ? 0 : 4);
         w[i] = (i < 16 ? s0 : s1) * float(v);
+    }
+"""),
+    # Qwen4's files (unsloth) keep some layers' experts in Q4_K: a weight is d * scale * nibble - dmin * minimum,
+    # eight runs of 32 to a block, each with its own 6-bit scale and minimum; runs 2j and 2j + 1 share 32 bytes,
+    # the low nibbles and the high ones
+    "Q4_K": ((), """
+    const device uchar* b = row + (n / 8) * 144;
+    uint r = n % 8;
+    const device uchar* s = b + 4;
+    uint sc, mn;
+    if (r < 4) {
+        sc = uint(s[r]) & 63;
+        mn = uint(s[r + 4]) & 63;
+    } else {
+        sc = (uint(s[r + 4]) & 15) | ((uint(s[r - 4]) >> 6) << 4);
+        mn = (uint(s[r + 4]) >> 4) | ((uint(s[r]) >> 6) << 4);
+    }
+    float scale = half_at(b) * float(sc), low = half_at(b + 2) * float(mn);
+    const device uchar* q = b + 16 + 32 * (r / 2);
+    uint shift = 4 * (r % 2);
+    for (uint i = 0; i < 32; ++i) {
+        w[i] = scale * float((uint(q[i]) >> shift) & 15) - low;
     }
 """),
     # the block's 16-bit scale is spread over the top four bits of its four scale words

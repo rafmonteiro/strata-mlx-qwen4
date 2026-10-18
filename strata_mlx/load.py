@@ -256,6 +256,25 @@ def linear(t: Tensor, rows: np.ndarray | None = None, cols: np.ndarray | None = 
     return q
 
 
+def float_linear(t: Tensor, rows: np.ndarray | None = None) -> nn.Linear:
+    """A Linear of float weights whatever the tensor's type: for the hyper-connections, whose fused kernels
+    (fused.py) read float16 weights. Flash-Next's files hold them as floats; Qwen4's (unsloth) as Q8_0 or Q4_K,
+    which unpack exactly."""
+    if t.type in _EXACT_FLOAT:
+        return linear(t, rows)
+    parts = []
+    for sub in _row_chunks(t, rows):
+        a = to_affine(sub)
+        n = a.codes.shape[0]
+        w = (a.codes.reshape(n, -1, a.group).astype(np.float32) * a.scales[:, :, None]
+             + a.biases[:, :, None]).reshape(n, -1)
+        parts.append((mx.array(w).astype(mx.float16),))
+        mx.eval(parts[-1])
+    lin = nn.Linear(1, 1, bias=False)
+    (lin.weight,) = _joined(parts)
+    return lin
+
+
 def experts(t: Tensor) -> BlockSwitchLinear:
     """A stack of experts, kept as the file's blocks."""
     if t.type not in BLOCK:
@@ -329,7 +348,10 @@ def load(path: str, dtype: mx.Dtype = mx.float16, expert_memory: float | str | N
 
     k = "qwen4exp."
     interval = meta[k + "full_attention_interval"]
-    n_layers = meta[k + "block_count"]
+    # Qwen4's files carry the draft head as one more block after the trunk (`nextn`); Flash-Next's do not
+    n_mtp = meta.get(k + "nextn_predict_layers", 0)
+    n_layers = meta[k + "block_count"] - n_mtp
+    ngram_heads = (meta[k + "ple.ngram_size"] - 1) * meta[k + "ple.heads_per_ngram"]
     text = {
         "hidden_size": meta[k + "embedding_length"],
         "num_hidden_layers": n_layers,
@@ -357,6 +379,7 @@ def load(path: str, dtype: mx.Dtype = mx.float16, expert_memory: float | str | N
         "heads_per_ngram": meta[k + "ple.heads_per_ngram"],
         "ple_layer_ids": [i + 1 for i in meta[k + "ple.layers"]],
         "ple_conv_kernel_size": meta[k + "ple.conv_kernel"],
+        "ple_embed_dim": tensors["per_layer_token_embd.weight"].shape[-1] * ngram_heads,
         "eos_token_id": meta[k + "ple.eos_token_id"],
         "rope_theta": meta[k + "rope.freq_base"],
         "partial_rotary_factor": meta[k + "rope.dimension_count"] / meta[k + "attention.key_length"],
@@ -376,19 +399,34 @@ def load(path: str, dtype: mx.Dtype = mx.float16, expert_memory: float | str | N
 
     def residual(gr, prefix: str, inject: bool = True):
         gr.hc_norm.weight = vec(prefix + "_norm.weight")
-        gr.input_mix_weight_down = lin(prefix + "_down.weight")
-        gr.input_mix_weight_up = lin(prefix + "_up.weight")
-        if inject:
-            gr.block_inject_weight = lin(prefix + "_inject.weight")
+        hc = lambda name, rows=None: float_linear(take(name), rows)
+        if inject and prefix + "_down_inject.weight" in tensors:
+            # Qwen4's files write the two matmuls of the same input as one weight, [down | inject]
+            both = tensors[prefix + "_down_inject.weight"]
+            gr.input_mix_weight_down = hc(both.name, np.arange(a.hc_lowrank))
+            gr.block_inject_weight = hc(both.name, np.arange(a.hc_lowrank, both.shape[0]))
+        else:
+            gr.input_mix_weight_down = hc(prefix + "_down.weight")
+            if inject:
+                gr.block_inject_weight = hc(prefix + "_inject.weight")
+        gr.input_mix_weight_up = hc(prefix + "_up.weight")
 
-    for i, layer in enumerate(model.layers):
-        b = f"blk.{i}."
+    def fill(layer, i: int, b: str, store):
+        """A block of the trunk, or the draft head's block, from the file's tensors under `b`."""
         if layer.layer_type == "linear_attention":
             la = layer.linear_attn
-            la.in_proj_qkv = lin(b + "attn_qkv.weight", rows=qkv_rows)
-            la.in_proj_z = lin(b + "attn_gate.weight", rows=v_rows)
-            la.in_proj_a = lin(b + "ssm_alpha.weight", rows=v_one)
-            la.in_proj_b = lin(b + "ssm_beta.weight", rows=v_one)
+            if b + "attn_qkv_gate.weight" in tensors:
+                # Qwen4: [qkv | gate] and [beta | alpha], each one weight
+                n_qkv = qk + n_v * d_v
+                la.in_proj_qkv = lin(b + "attn_qkv_gate.weight", rows=qkv_rows)
+                la.in_proj_z = lin(b + "attn_qkv_gate.weight", rows=n_qkv + v_rows)
+                la.in_proj_b = lin(b + "ssm_beta_alpha.weight", rows=v_one)
+                la.in_proj_a = lin(b + "ssm_beta_alpha.weight", rows=n_v + v_one)
+            else:
+                la.in_proj_qkv = lin(b + "attn_qkv.weight", rows=qkv_rows)
+                la.in_proj_z = lin(b + "attn_gate.weight", rows=v_rows)
+                la.in_proj_a = lin(b + "ssm_alpha.weight", rows=v_one)
+                la.in_proj_b = lin(b + "ssm_beta.weight", rows=v_one)
             la.out_proj = lin(b + "ssm_out.weight", cols=v_rows)
             la.conv1d.weight = conv(take(b + "ssm_conv1d.weight"), qkv_rows)
             la.A_log = mx.array(np.log(-to_float(take(b + "ssm_a"))[v_one]))
@@ -431,16 +469,21 @@ def load(path: str, dtype: mx.Dtype = mx.float16, expert_memory: float | str | N
             ple.norm_conv.weight = vec(b + "ple_norm_conv.weight")
             ple.conv1d.weight = conv(take(b + "ple_conv1d.weight"))
             emb = ple.ple_embedding
-            # the hash must land on the rows the file was built with
-            for ours, key in ((emb._mults, "ple.layer_multipliers"), (emb._sizes, "ple.head_vocab_sizes"),
-                              (emb._offsets, "ple.head_offsets")):
-                if ours.tolist() != list(meta[k + key]):
-                    raise ValueError(f"the n-gram hash constants do not match the file's {key}")
+            # the hash must land on the rows the file was built with: its constants are taken from the file, which
+            # the converter read from the checkpoint (the port rebuilds Flash-Next's from a seed and a base that
+            # Qwen4 does not share: base 10,000,000, not 20,000,000)
+            for attr, key in (("_mults", "ple.layer_multipliers"), ("_sizes", "ple.head_vocab_sizes"),
+                              ("_offsets", "ple.head_offsets")):
+                if getattr(emb, attr).tolist() != list(meta[k + key]):
+                    setattr(emb, attr, mx.array(list(meta[k + key]), dtype=mx.int64))
             emb.ngram_embedding = PleTable(take("per_layer_token_embd.weight"))
             tables.append(emb.ngram_embedding)
             ple.ple_embedding = HostNgram(emb, emb.ngram_embedding)
         layer.set_dtype(dtype)
         mx.eval(layer.parameters())
+
+    for i, layer in enumerate(model.layers):
+        fill(layer, i, f"blk.{i}.", store)
 
     model.model.embed_tokens = embedding(take("token_embd.weight"), dtype, dense_blocks)
     model.lm_head = linear(take("output.weight"))  # never blocks: a guess takes some of its rows (rows.py)
@@ -448,6 +491,23 @@ def load(path: str, dtype: mx.Dtype = mx.float16, expert_memory: float | str | N
     model.set_dtype(dtype)
     mx.eval(model.parameters())
 
+    # Qwen4's draft head, from its block in the file: the trunk's full-attention block (its experts kept in
+    # memory, 0.6 GB in Q4_K) fed by [enorm(token) ; hnorm(residual)] through eh_proj, and its own mixer.
+    # The norms are the file's as they are, as the trunk's: the converter wrote them with the one added.
+    head = None
+    if n_mtp:
+        from .mtp import Mtp
+        head = Mtp(a)
+        b, d = f"blk.{n_layers}.", a.hidden_size
+        fill(head.layers[0], n_layers, b, None)
+        head.pre_fc_norm_embedding.weight = vec(b + "nextn.enorm.weight")
+        head.pre_fc_norm_hidden.weight = vec(b + "nextn.hnorm.weight")
+        head.fc_embedding = lin(b + "nextn.eh_proj.weight", cols=np.arange(d))
+        head.fc_hidden = lin(b + "nextn.eh_proj.weight", cols=np.arange(d, 2 * d))
+        residual(head.hyper_connection_mixer, b + "nextn.hc_head", inject=False)
+        head.set_dtype(dtype)
+        mx.eval(head.parameters())
+        head.eval()
     missed = sorted(set(tensors) - used)
     if missed:
         raise ValueError(f"{len(missed)} tensors of the file were not loaded, e.g. {missed[:5]}")
@@ -464,7 +524,7 @@ def load(path: str, dtype: mx.Dtype = mx.float16, expert_memory: float | str | N
         # memory to spare; and with a limit the first long prompt after a start is as fast as the next.
         mx.set_cache_limit(POOL)
     model.eval()
-    model.expert_store, model.keeps_floats = store, keep
+    model.expert_store, model.keeps_floats, model.file_mtp = store, keep, head
     # The table goes into the cache where the whole model is in memory and what is left of the machine, beside
     # what macOS and a pass hold, takes it: the cache is let go of before anything swaps, so the rule is the
     # least macOS is left (paged.SYSTEM) and not the quarter the model's own memory leaves it.

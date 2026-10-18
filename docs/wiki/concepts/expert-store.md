@@ -42,6 +42,8 @@ most (`strata_mlx/paged.py:preload`), by the engine's profile and then the machi
 - The draft head helps here by a third to a half: the wait at each layer is paid once for a window.
 - Filling the budget at start with the experts used most buys little (29.5 to 31.5 tok/s for the first answer
   as a 32 GB machine).
+- Qwen4-35B-A3B (UD-IQ3_XXS) on the 24 GiB M4 Pro: the rule gives the experts 8.3 GB, 13.0 GB active in all;
+  answers at 16-37 tok/s with the rest of the machine in swap [e54].
 
 ## Open questions
 
