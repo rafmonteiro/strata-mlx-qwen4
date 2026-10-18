@@ -12,22 +12,30 @@ MODEL_REVISION = "ed59f92082b1e93c0e96d60a8b11aab089b52f09"
 HTTP_REVISION = "1cbcacbcae2953f3be9edc46369f0c875bc6ab8b"
 
 
+def default_model_path(home):
+    filename = "Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf"
+    persistent = home / "ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0" / filename
+    legacy = (home / ".cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+              / "snapshots" / MODEL_REVISION / "Q2_0" / filename)
+    return next((path for path in (persistent, legacy) if path.is_file()), persistent)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8083)
     parser.add_argument("--context", type=int, default=65536)
     parser.add_argument("--idle-unload", type=int, default=600)
+    parser.add_argument("--model", type=Path, help="first Q2_0 GGUF shard; default prefers ~/ai/models over the HF cache")
     args = parser.parse_args()
     cache = Path.home() / ".cache/strata-mlx"
     upstream = cache / "Strata-http"
     revision = subprocess.check_output(["git", "-C", str(upstream), "rev-parse", "HEAD"], text=True).strip()
     if revision != HTTP_REVISION:
         parser.error(f"HTTP frontend must be at {HTTP_REVISION}; got {revision}")
-    model = (Path.home() / ".cache/huggingface/hub/models--ISTA-DASLab--Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
-             / "snapshots" / MODEL_REVISION / "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf")
+    model = args.model.expanduser().resolve() if args.model else default_model_path(Path.home())
     mtp = cache / "mtp"
     if not model.is_file() or not (mtp / "mtp-manifest.json").is_file():
-        parser.error("download both Q2_0 shards and the draft head first (README.md)")
+        parser.error("run tools/download_model.py for both Q2_0 shards and download the draft head (README.md)")
     runtime = cache / "hermes"
     runtime.mkdir(parents=True, exist_ok=True)
     tokenizer = runtime / "tokenizer"

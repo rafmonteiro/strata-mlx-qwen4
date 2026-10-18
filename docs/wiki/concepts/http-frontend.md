@@ -19,9 +19,14 @@ other providers; `tools/connect_hermes.py:install_service` installs the per-user
 
 ## Relations
 
+- depends-on → [[model-files]]: startup and reload require named GGUF files; a loaded health response remained true while the old files were unlinked, so the service now prefers verified regular files in ~/ai/models [e53]
 - depends-on → [[available-memory]]: the local service caps experts against the memory available at startup; on the tested desktop the budget was 0.5 GB, then 3.1 GB after restarting, against the rule's 6.9 GB [e52]
 
 ## What we know
+
+- A loaded status is not a model-path existence check: after the HF hub directory disappeared, the live
+  engine still held both deleted shard files. The serving helper now prefers the persistent download folder
+  and retains the old path only as a compatibility fallback [e53].
 
 - Hermes's installed version refuses a declared context below 64,000 tokens, including an otherwise working
   32,768-token endpoint. The service and provider both declare 65,536; a real Hermes terminal-tool round trip

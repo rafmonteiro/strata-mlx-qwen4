@@ -14,6 +14,7 @@
 
 ## Memory and smaller Macs
 
+- [Model files on disk](concepts/model-files.md): persistent GGUF shards, verified downloads and restart availability.
 - [The memory rule](concepts/memory-rule.md): from a machine's memory, held whole or how many experts stay.
 - [What is left to macOS](concepts/system-reserve.md): a quarter of the memory, 8.5 GB at least, from two machines that swapped.
 - [Working memory](concepts/working-memory.md): what the process holds beyond its weights, 5 GB.
@@ -67,6 +68,7 @@
 - [e47: as a 32 GB machine, the memory held but not wired](experiments/e47-held-as-32gb-unwired.md): invalid; an idle hold is pushed out first.
 - [e48: as a 48 GB machine, the memory held and wired](experiments/e48-wired-as-48gb.md): the engine pushed out, 10-15 tok/s, with a full desktop.
 - [e52: Hermes connected through Strata's HTTP frontend](experiments/e52-hermes-connection.md): streaming and a real terminal-tool round trip; Hermes needs at least 64K declared context.
+- [e53: restore the model outside the Hugging Face cache](experiments/e53-persistent-model.md): both regular shards verified and freshly loaded from ~/ai/models.
 
 Earlier experiments, e01-e42, are in [ROADMAP.md](../../ROADMAP.md) and `bench/experiments/`.
 

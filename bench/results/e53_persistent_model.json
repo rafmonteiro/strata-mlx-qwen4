@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-17T19:58:50-0700",
+  "manifest": {
+    "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+    "shards": {
+      "Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf": {
+        "path": "/Users/raf/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+        "bytes": 37623740192,
+        "sha256": "69820c02ec7d0b45ef2ebb19d6620299db749fe2aded7f39f93c6b88b199b720",
+        "verified_at": "2026-10-17T19:52:08-0700"
+      },
+      "Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf": {
+        "path": "/Users/raf/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf",
+        "bytes": 28800138432,
+        "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113",
+        "verified_at": "2026-10-17T19:58:46-0700"
+      }
+    }
+  },
+  "service_model": "/Users/raf/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+  "change": "pxknlpwk",
+  "purpose": "restore and connectivity check, not a performance comparison",
+  "background_gpu_work": "Desktop applications left open; not measured.",
+  "load": {
+    "status": "loaded",
+    "service": "strata",
+    "model": "qwen3.8-flash-next-q2_0",
+    "loaded": true,
+    "auto_load": true,
+    "structured_output": {
+      "formats": [
+        "json_object",
+        "json_schema"
+      ],
+      "method": "prompt_and_validate",
+      "constrained_decoding": false,
+      "stream_buffered": true
+    },
+    "engine": "0.0.1-mlx",
+    "started": 1792292330,
+    "uptime_s": 53,
+    "cache_max_tokens": 65536,
+    "context": {
+      "native": 65536,
+      "max_positions": 65536
+    },
+    "concurrency": {
+      "serving": 1,
+      "requested": 1
+    },
+    "dialects": [
+      "/v1/chat/completions",
+      "/v1/messages",
+      "/v1/responses"
+    ],
+    "vision": {
+      "enabled": false,
+      "available": false,
+      "error": null
+    },
+    "activity": {
+      "requests": 0,
+      "in_flight": 0,
+      "last_request_at": 1792292383
+    },
+    "last_timings": null,
+    "vram": {
+      "elastic": false
+    },
+    "machine": {
+      "at": 1792292383,
+      "gpu": null,
+      "ram": null
+    }
+  },
+  "after_drop_gb": {
+    "/Users/raf/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf": 0.0,
+    "/Users/raf/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf": 0.0
+  },
+  "response": {
+    "id": "chatcmpl-cb245e791bcb4513b329afb1",
+    "object": "chat.completion",
+    "created": 1792292385,
+    "model": "qwen3.8-flash-next-q2_0",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "MODEL_RESTORED_OK"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 19,
+      "completion_tokens": 6,
+      "total_tokens": 25,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 19,
+      "prompt_ms": 2143.8,
+      "prompt_per_token_ms": 112.832,
+      "prompt_per_second": 8.9,
+      "predicted_n": 6,
+      "predicted_ms": 494.4,
+      "predicted_per_token_ms": 82.4,
+      "predicted_per_second": 12.1,
+      "draft_n": 4,
+      "draft_n_accepted": 4
+    }
+  },
+  "status": "ok"
+}

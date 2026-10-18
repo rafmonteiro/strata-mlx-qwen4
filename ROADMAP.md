@@ -1042,3 +1042,18 @@ against the rule's 6.9. Added `jsonschema` for real validation of structured-out
 otherwise check only that output is one JSON object. Connection tests and initial failures stay in
 `bench/results/e52*`, reproduction in `bench/experiments/e52_hermes_connection.py`, full setup in
 `docs/wiki/experiments/e52-hermes-connection.md`. No native engine changes.
+
+## Persistent model files restored (2026-10-17, e53)
+
+The HF hub directory disappeared while the loaded engine still held the unlinked shard files. Health said
+loaded, but restart could not reopen the old paths. Downloaded both pinned Q2_0 shards again, as regular files
+under `~/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/`, and verified the full sizes and SHA-256 hashes
+(66,423,878,624 bytes total). `tools/download_model.py` makes this resumable and writes a verification manifest;
+the HTTP helper now prefers that directory, keeps the legacy cache fallback, and accepts an explicit `--model`.
+
+Unloading returned 409 during active Hermes requests; the service was paused at an idle boundary. Disk space
+initially remained tight with local snapshots present; during downloading macOS reduced the snapshot list
+from eleven entries to two and free space rose to 47 GiB. No snapshots were manually removed. A restarted
+service opened the new persistent path and returned `MODEL_RESTORED_OK`. The draft head and Hermes provider
+configuration are unchanged. Recovery check and response: `bench/experiments/e53_persistent_model.py`,
+`bench/results/e53_persistent_model.json`; setup and findings: `docs/wiki/experiments/e53-persistent-model.md`.

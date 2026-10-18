@@ -2,6 +2,9 @@
 
 > 中文摘要:知识库的变更记录,最新的在前。每行写日期、jj change ID、改了哪些页、依据什么。
 
+- 2026-10-17 · [pxknlpwk] · e53: model-files (new), http-frontend: a loaded engine held deleted HF-cache
+  shards, so loaded health did not prove restart availability. Added pinned, hashed regular-file downloads
+  under ~/ai/models and persistent-first serving paths with legacy fallback; no engine or model changes.
 - 2026-10-17 · [qyrzvspp] · e52: Hermes uses the local draft-enabled model through pinned Strata HTTP,
   verified SSE and an actual terminal-tool round trip. http-frontend (new), available-memory. Hermes refuses
   32K declared context; both ends now use 65,536. Added loopback launchd service, private config backups,

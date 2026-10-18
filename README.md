@@ -184,6 +184,15 @@ The model, about 66 GB for Q2_0: both shards of one size from
 side by side in one folder. Q2_0 and IQ3_S have been run; the other sizes have a path in the loader and have
 not.
 
+Download the pinned Q2_0 shards into a persistent folder, with resumable downloads and SHA-256 verification:
+
+```sh
+uv run python tools/download_model.py
+```
+
+The files live in `~/ai/models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/Q2_0/`, outside the disposable Hugging Face
+cache. The HTTP serving helper prefers this directory and can also take `--model <first shard>`.
+
 The draft head is not in those files. Its 31 tensors, 4.9 GB, are fetched out of the original checkpoint by
 range requests, without downloading its 360 GB, and each is checked against a SHA-256. The script is Strata's
 own, here unchanged and where Strata has it, in [tools](tools):

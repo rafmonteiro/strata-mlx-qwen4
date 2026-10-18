@@ -20,7 +20,7 @@ flowchart LR
   answers -- 5 --> across
   answers -- 2 --> precision
   conversations -- 1 --> answers
-  conversations -- 5 --> memory
+  conversations -- 6 --> memory
   conversations -- 1 --> precision
   memory -- 3 --> answers
   memory -- 1 --> precision
@@ -113,7 +113,7 @@ flowchart LR
 
 ## Memory and smaller Macs
 
-13 concepts, 39 relations touching them.
+14 concepts, 40 relations touching them.
 
 ```mermaid
 flowchart LR
@@ -123,6 +123,7 @@ flowchart LR
   layer_major_prefill["A prompt read a layer at a time"]
   layer_read_ahead["The next layer read ahead"]
   memory_rule["The memory rule"]
+  model_files["Model files on disk"]
   page_cache["The page cache"]
   router_lookahead["Experts guessed before their router: not built"]
   simulated_machine["A smaller machine, simulated"]
@@ -152,6 +153,7 @@ flowchart LR
   expert_store -- limited-by --> ssd_reads
   expert_store -- depends-on --> memory_rule
   gpu_idle -- depends-on --> memory_rule
+  http_frontend -- depends-on --> model_files
   http_frontend -- depends-on --> available_memory
   kept_floats -- costs --> memory_rule
   layer_major_prefill -- depends-on --> expert_store
@@ -181,7 +183,7 @@ flowchart LR
   working_memory -- costs --> memory_rule
   working_memory -- depends-on --> layer_major_prefill
   classDef component fill:#dbeafe,stroke:#555
-  class dense_blocks,expert_store component
+  class dense_blocks,expert_store,model_files component
   classDef concept fill:#f3f4f6,stroke:#555
   class page_cache concept
   classDef constraint fill:#fee2e2,stroke:#555
@@ -289,7 +291,7 @@ flowchart LR
 
 ## Conversations
 
-7 concepts, 13 relations touching them.
+7 concepts, 14 relations touching them.
 
 ```mermaid
 flowchart LR
@@ -305,6 +307,7 @@ flowchart LR
   exactness["Exactness"]
   layer_major_prefill["A prompt read a layer at a time"]
   memory_rule["The memory rule"]
+  model_files["Model files on disk"]
   attention_cache -- costs --> memory_rule
   attention_cache -- part-of --> decode_pass
   checkpoints -- depends-on --> recurrent_state
@@ -312,6 +315,7 @@ flowchart LR
   conversation_parking -- depends-on --> checkpoints
   conversation_parking -- costs --> memory_rule
   conversation_parking -- depends-on --> exactness
+  http_frontend -- depends-on --> model_files
   http_frontend -- depends-on --> available_memory
   recurrent_state -- costs --> conversation_parking
   recurrent_state -- depends-on --> checkpoints
@@ -325,7 +329,7 @@ flowchart LR
   classDef mechanism fill:#dcfce7,stroke:#555
   class checkpoints,conversation_parking,stopping mechanism
   classDef elsewhere fill:#ffffff,stroke:#aaa,stroke-dasharray:4 3,color:#777
-  class available_memory,decode_pass,exactness,layer_major_prefill,memory_rule elsewhere
+  class available_memory,decode_pass,exactness,layer_major_prefill,memory_rule,model_files elsewhere
 ```
 
 | from | relation | to | evidence |
@@ -337,6 +341,7 @@ flowchart LR
 | [Parked conversations](concepts/conversation-parking.md) | depends-on | [Checkpoints](concepts/checkpoints.md) | yumvopms (a807601) |
 | [Parked conversations](concepts/conversation-parking.md) | costs | [The memory rule](concepts/memory-rule.md) | yumvopms (a807601) |
 | [Parked conversations](concepts/conversation-parking.md) | depends-on | [Exactness](concepts/exactness.md) | yumvopms (a807601) |
+| [The HTTP frontend](concepts/http-frontend.md) | depends-on | [Model files on disk](concepts/model-files.md) | e53 |
 | [The HTTP frontend](concepts/http-frontend.md) | depends-on | [Available memory at start](concepts/available-memory.md) | e52 |
 | [The recurrent state](concepts/recurrent-state.md) | costs | [Parked conversations](concepts/conversation-parking.md) | yumvopms (a807601) |
 | [The recurrent state](concepts/recurrent-state.md) | depends-on | [Checkpoints](concepts/checkpoints.md) | ROADMAP: Done |
@@ -450,3 +455,4 @@ Colours by kind: component #dbeafe, concept #f3f4f6, constraint #fee2e2, hardwar
 | [e50: a draft-enabled request on a 24 GB M4 Pro](experiments/e50-m4-pro-draft-request.md) | draft-window, guess-acceptance, expert-store, swapping |
 | [e51: a longer coding task on the 24 GB M4 Pro](experiments/e51-m4-pro-coding.md) | guess-acceptance, draft-window, measurement-noise |
 | [e52: Hermes connected through Strata's HTTP frontend](experiments/e52-hermes-connection.md) | http-frontend, available-memory |
+| [e53: restore the model outside the Hugging Face cache](experiments/e53-persistent-model.md) | model-files, http-frontend |
