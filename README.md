@@ -1,3 +1,70 @@
+# strata-mlx-qwen4
+
+**Qwen4-35B-A3B on Apple Silicon**, from an off-the-shelf GGUF, with the model's own draft head. This is a fork
+of [**strata-mlx**](https://github.com/yibie/strata-mlx) by [**yibie**](https://github.com/yibie), the MLX engine
+that runs [**Strata**](https://github.com/Niko1221/Strata)'s model files on a Mac. Everything that makes it fast
+(the experts kept as the file's blocks and read from the SSD, the fused hyper-connection kernels, draft and
+verify, the n-gram table left on disk) is strata-mlx's work. This fork only teaches it a second model.
+
+Qwen4-35B-A3B's GGUF files carry the same architecture as Qwen3.8-Flash-Next (`qwen4exp`: hyper-connections,
+the indexer's sparse attention, the n-gram table), so the port is a handful of loader changes and one kernel:
+
+- the trunk is `block_count` less `nextn_predict_layers`, and the draft head is built from the file's own
+  `nextn` block, not from a separate download;
+- the weights the converter writes as one (`attn_qkv_gate`, `ssm_beta_alpha`, `hc_*_down_inject`) are split
+  by rows; the n-gram hash constants come from the file;
+- the hyper-connections, Q8_0 in these files, are unpacked to float16 for the fused kernels;
+- a Metal kernel for Q4_K experts;
+- the HTTP frontend extracts the tokenizer from the GGUF and takes the draft head from the file.
+
+The Flash-Next path is unchanged and all of strata-mlx's tests pass.
+
+## Measured (Qwen4)
+
+Actual 24 GiB M4 Pro, macOS 26, desktop applications open. File: unsloth
+[`Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) `UD-IQ3_XXS` (28.7 GB). Greedy.
+Details in [e54](docs/wiki/experiments/e54-qwen4-port.md) and the [log](docs/wiki/log.md).
+
+| engine | answers, tok/s | memory |
+| :--- | ---: | :--- |
+| llama.cpp `llama-server` 1.2.0, its own draft (`draft-mtp`) | 12-16 | 17 GB wired; the rest of the Mac swapped |
+| strata-mlx, no draft head | 16-22 | 13 GB, experts beyond 8.3 GB read from the SSD |
+| strata-mlx, the file's draft head | 22-37 | same |
+| strata-mlx over HTTP, draft head, 300-token coding answer | 34-38 | same |
+
+## Running Qwen4
+
+```sh
+uv sync
+hf download unsloth/Qwen4-35B-A3B-GGUF --include "UD-IQ3_XXS/*" --local-dir ~/ai/models/qwen4-unsloth
+uv run python tools/serve_http.py --port 8085 \
+  --model ~/ai/models/qwen4-unsloth/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf
+```
+
+The HTTP frontend is Strata's (see "Running it" below for fetching it at its pinned revision). It serves
+OpenAI's and Anthropic's APIs at `http://127.0.0.1:8085/v1` under the model name `qwen4-35b-a3b`, loads the
+model on the first request and lets it go after ten minutes without one. For Qwen4 the experts get what the
+memory rule leaves them (`--expert-memory auto`); `available` sizes them by what happens to be free at the
+start, which on a busy 24 GiB Mac was 0.5 GB and 7 tok/s.
+
+## Credits
+
+- **[strata-mlx](https://github.com/yibie/strata-mlx)** by **[yibie](https://github.com/yibie)** (MIT), and its
+  contributors, among them [vendyluo](https://github.com/vendyluo): the engine this fork is, nearly line for
+  line. Its history is kept in this repository.
+- **[Strata](https://github.com/Niko1221/Strata)** by **[Niko1221](https://github.com/Niko1221)**: the model
+  file format and line protocol strata-mlx speaks, the HTTP frontend, the tokenizer extractor and the draft
+  head fetcher (`tools/LICENSE.Strata`).
+- [llama.cpp and ggml](https://github.com/ggml-org/llama.cpp) (MIT): the GGUF format, the block types and the
+  `qwen4exp` converter whose tensor layout the loader follows.
+- [MLX and mlx-lm](https://github.com/ml-explore/mlx-lm) (MIT) and their `qwen4_exp` port.
+- [unsloth](https://huggingface.co/unsloth) for the Qwen4 GGUF files, and Qwen for the model. The weights have
+  their own license and are not part of this repository.
+
+This fork is independent and unofficial, affiliated with none of the above. The original README follows.
+
+---
+
 # strata-mlx
 
 Qwen3.8-Flash-Next on Apple Silicon: an MLX engine that reads the GGUF files
