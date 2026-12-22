@@ -363,7 +363,8 @@ def main():
     if not paged and not model.keeps_floats:
         print("strata-mlx: the Q6_K layers' weights as floats do not fit beside the model; they are made anew for "
               "each chunk of a prompt, which reads prompts about a tenth slower", file=sys.stderr)
-    mtp = load_mtp(opts["--mtp"], model.args.text, dtype) if opts["--mtp"] else None
+    # without --mtp, the draft head the file carries (Qwen4's `nextn` block), if it has one
+    mtp = load_mtp(opts["--mtp"], model.args.text, dtype) if opts["--mtp"] else model.file_mtp
     chunk = int(opts["--prefill"]) if opts["--prefill"].isdigit() else 2048
     # --spec is the CUDA engine's window; here anything above 1 turns the draft head on, and how many guesses it
     # makes for a pass is its own business (drafting.py)

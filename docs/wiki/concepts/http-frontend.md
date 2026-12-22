@@ -37,6 +37,11 @@ other providers; `tools/connect_hermes.py:install_service` installs the per-user
   seconds. The provider's template kwargs disable thinking. The model loads again on the next request [e52].
 - JSON Schema validation requires the Python `jsonschema` package in the frontend's interpreter. It is now a
   project dependency; merely parsing an object is weaker than checking its schema [e52].
+- Qwen4-35B-A3B through the same frontend (`tools/serve_http.py:main` with `--model`): the tokenizer comes from
+  the GGUF with Strata's extractor, the template's `{% generation %}` tags removed (the frontend's Jinja does not
+  know them), the draft head from the file. With `--expert-memory available` the 24 GiB M4 Pro, 0.5 GB free at
+  the start, gave the experts 0.5 GB and answered at 7.1-7.8 tok/s; with `auto` (the rule, 8.3 GB) 34.3-38.1
+  tok/s on a 300-token coding answer, 79-82% of guesses kept, a repeated prompt's first token in 78-101 ms [ymztpqtn].
 
 ## Open questions
 

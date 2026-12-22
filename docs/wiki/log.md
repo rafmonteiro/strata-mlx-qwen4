@@ -2,6 +2,10 @@
 
 > 中文摘要:知识库的变更记录,最新的在前。每行写日期、jj change ID、改了哪些页、依据什么。
 
+- 2026-12-22 · [ymztpqtn] · Qwen4 served over HTTP: serve.py takes the file's draft head when --mtp is not
+  given; serve_http.py reads the file for a head of its own, keeps a config and tokenizer per model, strips
+  {% generation %} from the template, and defaults Qwen4 to --expert-memory auto (0.5 GB under `available`
+  on a busy 24 GiB Mac: 7 tok/s; auto: 34-38). http-frontend.
 - 2026-12-22 · [rxuvmkxp] · e54: Qwen4-35B-A3B (unsloth UD-IQ3_XXS) runs: loader splits the merged weights,
   takes the trunk as block_count less nextn, reads the n-gram constants from the file, unpacks Q8_0
   hyper-connections to float16, builds the draft head from blk.40; Q4_K expert kernel. 24 GiB M4 Pro: 16-22
